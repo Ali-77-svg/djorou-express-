@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Djorou Express - Livraison</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f1f5f9; color: #0f172a; }
+    header { background: linear-gradient(135deg, #2563eb, #7c3aed); color: white; padding: 20px; text-align: center; }
+    header h1 { margin: 0; font-size: 24px; }
+    main { max-width: 500px; margin: 20px auto; padding: 0 15px; }
+    .card { background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 20px; }
+    input, textarea { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+    button { width: 100%; padding: 14px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; }
+    button:active { background: #1d4ed8; }
+    .order { border-left: 4px solid #2563eb; padding: 12px; background: #eff6ff; border-radius: 8px; margin-bottom: 10px; }
+    .order strong { display: block; margin-bottom: 4px; }
+    .price { color: #16a34a; font-weight: bold; float: right; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚚 Djorou Express</h1>
+    <p style="margin:5px 0 0; opacity:0.9">Livraison rapide et fiable</p>
+  </header>
+  <main>
+    <div class="card">
+      <h2>📦 Nouvelle commande</h2>
+      <input id="pickup" placeholder="Adresse de récupération">
+      <input id="delivery" placeholder="Adresse de livraison">
+      <input id="price" type="number" placeholder="Montant (€)">
+      <button onclick="commander()">Commander</button>
+    </div>
+    <div class="card">
+      <h2>📋 Mes commandes</h2>
+      <div id="orders"><em style="color:#64748b">Aucune commande</em></div>
+    </div>
+  </main>
+  <script>
+    function commander() {
+      const pickup = document.getElementById('pickup').value;
+      const delivery = document.getElementById('delivery').value;
+      const price = document.getElementById('price').value;
+      if (!pickup || !delivery || !price) return alert('Remplis tous les champs');
+      const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+      orders.push({ pickup, delivery, price, status: '⏳ En attente', date: new Date().toLocaleString('fr-FR') });
+      localStorage.setItem('orders', JSON.stringify(orders));
+      afficher();
+      document.getElementById('pickup').value = '';
+      document.getElementById('delivery').value = '';
+      document.getElementById('price').value = '';
+    }
+    function afficher() {
+      const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+      const div = document.getElementById('orders');
+      if (!orders.length) { div.innerHTML = '<em style="color:#64748b">Aucune commande</em>'; return; }
+      div.innerHTML = orders.reverse().map(o => `
+        <div class="order">
+          <span class="price">${o.price}€</span>
+          <strong>${o.status}</strong>
+          📍 ${o.pickup} → ${o.delivery}<br>
+          <small style="color:#64748b">${o.date}</small>
+        </div>
+      `).join('');
+    }
+    afficher();
+  </script>
+</body>
+</html>
