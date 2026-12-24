@@ -3,67 +3,258 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Djorou Express - Livraison</title>
+  <meta name="theme-color" content="#2563eb">
+  <title>Djorou Express - Livraison N'Djamena</title>
+  <link rel="manifest" href="manifest.json">
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #f1f5f9; color: #0f172a; }
-    header { background: linear-gradient(135deg, #2563eb, #7c3aed); color: white; padding: 20px; text-align: center; }
-    header h1 { margin: 0; font-size: 24px; }
-    main { max-width: 500px; margin: 20px auto; padding: 0 15px; }
-    .card { background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 20px; }
-    input, textarea { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
-    button { width: 100%; padding: 14px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; }
-    button:active { background: #1d4ed8; }
-    .order { border-left: 4px solid #2563eb; padding: 12px; background: #eff6ff; border-radius: 8px; margin-bottom: 10px; }
-    .order strong { display: block; margin-bottom: 4px; }
-    .price { color: #16a34a; font-weight: bold; float: right; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; padding-bottom: 40px; }
+    header { background: linear-gradient(135deg, #2563eb, #7c3aed); color: white; padding: 20px; text-align: center; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    header h1 { margin: 0; font-size: 22px; }
+    header p { margin: 5px 0 0; font-size: 13px; opacity: 0.9; }
+    nav { display: flex; background: white; border-bottom: 1px solid #e2e8f0; position: sticky; top: 68px; z-index: 9; }
+    nav button { flex: 1; padding: 14px 8px; background: none; border: none; font-size: 13px; font-weight: 600; color: #64748b; border-bottom: 3px solid transparent; cursor: pointer; }
+    nav button.active { color: #2563eb; border-bottom-color: #2563eb; }
+    main { max-width: 550px; margin: 16px auto; padding: 0 14px; }
+    .card { background: white; padding: 18px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 16px; }
+    .card h2 { margin: 0 0 12px; font-size: 17px; }
+    input, select, textarea { width: 100%; padding: 12px; margin: 6px 0; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; font-family: inherit; background: white; }
+    button.primary { width: 100%; padding: 14px; background: #2563eb; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; margin-top: 6px; cursor: pointer; }
+    button.primary:active { background: #1d4ed8; }
+    .order { border-left: 4px solid #2563eb; padding: 14px; background: #eff6ff; border-radius: 10px; margin-bottom: 12px; }
+    .order.livree { border-left-color: #16a34a; background: #f0fdf4; }
+    .order.enroute { border-left-color: #f59e0b; background: #fffbeb; }
+    .order.annulee { border-left-color: #ef4444; background: #fef2f2; opacity: 0.7; }
+    .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .order-status { font-weight: bold; font-size: 14px; }
+    .order-price { color: #16a34a; font-weight: bold; font-size: 15px; }
+    .order-lines { font-size: 14px; color: #334155; line-height: 1.6; }
+    .order-meta { font-size: 12px; color: #64748b; margin-top: 6px; }
+    .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-row button { flex: 1; padding: 8px; border-radius: 8px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-whatsapp { background: #25d366; color: white; }
+    .btn-map { background: #e2e8f0; color: #334155; }
+    .btn-status { background: #2563eb; color: white; }
+    .empty { text-align: center; color: #94a3b8; padding: 24px; font-style: italic; }
+    .loading { text-align: center; padding: 20px; color: #64748b; }
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: 12px 20px; border-radius: 10px; font-size: 14px; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
   </style>
 </head>
 <body>
   <header>
     <h1>🚚 Djorou Express</h1>
-    <p style="margin:5px 0 0; opacity:0.9">Livraison rapide et fiable</p>
+    <p>Livraison rapide et fiable à N'Djamena</p>
   </header>
+
+  <nav>
+    <button id="tab-client" class="active" onclick="switchTab('client')">📦 Commander</button>
+    <button id="tab-orders" onclick="switchTab('orders')">📋 Mes commandes</button>
+    <button id="tab-admin" onclick="switchTab('admin')">🔐 Admin</button>
+  </nav>
+
   <main>
-    <div class="card">
-      <h2>📦 Nouvelle commande</h2>
-      <input id="pickup" placeholder="Adresse de récupération">
-      <input id="delivery" placeholder="Adresse de livraison">
-      <input id="price" type="number" placeholder="Montant (FCFA)">
-      <button onclick="commander()">Commander</button>
+    <div id="view-client">
+      <div class="card">
+        <h2>📦 Nouvelle commande</h2>
+        <input id="name" placeholder="Votre nom">
+        <input id="phone" placeholder="Votre téléphone (WhatsApp)" type="tel">
+        <input id="pickup" placeholder="Adresse de récupération">
+        <input id="delivery" placeholder="Adresse de livraison">
+        <select id="amount">
+          <option value="1000">N'Djamena centre — 1 000 FCFA</option>
+          <option value="1500">Proche banlieue — 1 500 FCFA</option>
+          <option value="2000">Périphérie — 2 000 FCFA</option>
+          <option value="2500">Express urgent — 2 500 FCFA</option>
+        </select>
+        <textarea id="notes" placeholder="Notes : description du colis, instructions..." rows="2"></textarea>
+        <button class="primary" onclick="commander()">Commander</button>
+      </div>
     </div>
-    <div class="card">
-      <h2>📋 Mes commandes</h2>
-      <div id="orders"><em style="color:#64748b">Aucune commande</em></div>
+
+    <div id="view-orders" style="display:none">
+      <div class="card">
+        <h2>📋 Mes commandes</h2>
+        <div id="orders-list" class="loading">Chargement...</div>
+      </div>
+    </div>
+
+    <div id="view-admin" style="display:none">
+      <div class="card">
+        <h2>🔐 Espace Admin / Livreur</h2>
+        <p style="font-size:13px;color:#64748b;margin:0 0 10px">Entre le code secret.</p>
+        <input id="admin-code" placeholder="Code admin" type="password">
+        <button class="primary" onclick="loginAdmin()">Entrer</button>
+        <div id="admin-content" style="display:none;margin-top:16px">
+          <h3 style="margin:0 0 10px">📋 Toutes les commandes</h3>
+          <div id="admin-orders" class="loading">Chargement...</div>
+        </div>
+      </div>
     </div>
   </main>
-  <script>
-    function commander() {
-      const pickup = document.getElementById('pickup').value;
-      const delivery = document.getElementById('delivery').value;
-      const price = document.getElementById('price').value;
-      if (!pickup || !delivery || !price) return alert('Remplis tous les champs');
-      const orders = JSON.parse(localStorage.getItem('orders') || '[]');
-      orders.push({ pickup, delivery, price, status: '⏳ En attente', date: new Date().toLocaleString('fr-FR') });
-      localStorage.setItem('orders', JSON.stringify(orders));
-      afficher();
-      document.getElementById('pickup').value = '';
-      document.getElementById('delivery').value = '';
-      document.getElementById('price').value = '';
+
+  <div id="toast" class="toast" style="display:none"></div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getFirestore, collection, addDoc, query, where, orderBy, onSnapshot, doc, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+    import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCWIvQVsx9rNgxBSgtVmiAWgXQRP5GK48g",
+      authDomain: "djorou-express.firebaseapp.com",
+      projectId: "djorou-express",
+      storageBucket: "djorou-express.firebasestorage.app",
+      messagingSenderId: "749330490970",
+      appId: "1:749330490970:web:7bcd32ada0fc4693595a63"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const ADMIN_CODE = "djorou2024";
+    let currentUserId = null;
+
+    signInAnonymously(auth).then(cred => {
+      currentUserId = cred.user.uid;
+      initFirestore();
+    }).catch(err => {
+      console.error("Auth error:", err);
+      toast("Erreur connexion : " + err.message);
+    });
+
+    function initFirestore() {
+      const q = query(collection(db, "orders"), where("clientId", "==", currentUserId), orderBy("createdAt", "desc"));
+      onSnapshot(q, snap => {
+        const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderOrders(list);
+      }, err => {
+        console.error(err);
+        document.getElementById('orders-list').innerHTML = '<div class="empty">Erreur : ' + err.message + '</div>';
+      });
     }
-    function afficher() {
-      const orders = JSON.parse(localStorage.getItem('orders') || '[]');
-      const div = document.getElementById('orders');
-      if (!orders.length) { div.innerHTML = '<em style="color:#64748b">Aucune commande</em>'; return; }
-      div.innerHTML = orders.reverse().map(o => `
-        <div class="order">
-          <span class="price">${o.price}FCFA</span>
-          <strong>${o.status}</strong>
-          📍 ${o.pickup} → ${o.delivery}<br>
-          <small style="color:#64748b">${o.date}</small>
-        </div>
-      `).join('');
+
+    window.switchTab = function(tab) {
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      ['client','orders','admin'].forEach(t => {
+        document.getElementById('view-' + t).style.display = (t === tab) ? 'block' : 'none';
+      });
+    };
+
+    window.commander = async function() {
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const pickup = document.getElementById('pickup').value.trim();
+      const delivery = document.getElementById('delivery').value.trim();
+      const amount = Number(document.getElementById('amount').value);
+      const notes = document.getElementById('notes').value.trim();
+
+      if (!name || !phone || !pickup || !delivery) return toast("Remplis tous les champs");
+      if (!currentUserId) return toast("Connexion en cours, réessaie");
+
+      try {
+        await addDoc(collection(db, "orders"), {
+          clientId: currentUserId, name, phone, pickup, delivery, amount, notes,
+          status: "en_attente", createdAt: serverTimestamp()
+        });
+        toast("✅ Commande enregistrée !");
+        ['name','phone','pickup','delivery','notes'].forEach(id => document.getElementById(id).value = '');
+        switchTab('orders');
+      } catch (e) {
+        toast("Erreur : " + e.message);
+      }
+    };
+
+    const STATUS = {
+      en_attente: { label: "⏳ En attente", cls: "" },
+      en_route:  { label: "🚗 En route", cls: "enroute" },
+      livree:    { label: "✅ Livrée", cls: "livree" },
+      annulee:   { label: "❌ Annulée", cls: "annulee" }
+    };
+
+    function renderOrders(list) {
+      const div = document.getElementById('orders-list');
+      if (!list.length) return div.innerHTML = '<div class="empty">Aucune commande</div>';
+      div.innerHTML = list.map(o => {
+        const st = STATUS[o.status] || STATUS.en_attente;
+        const date = o.createdAt?.toDate?.().toLocaleString('fr-FR') || '';
+        return `
+          <div class="order ${st.cls}">
+            <div class="order-header">
+              <span class="order-status">${st.label}</span>
+              <span class="order-price">${o.amount} FCFA</span>
+            </div>
+            <div class="order-lines">📍 ${o.pickup} → ${o.delivery}${o.notes ? '<br>📝 ' + o.notes : ''}</div>
+            <div class="order-meta">${date}</div>
+            <div class="btn-row">
+              <button class="btn-whatsapp" onclick="whatsapp('${o.phone}','${o.name}','${o.pickup}','${o.delivery}',${o.amount})">💬 WhatsApp</button>
+              <button class="btn-map" onclick="openMap('${o.pickup}','${o.delivery}')">🗺️ Carte</button>
+            </div>
+          </div>`;
+      }).join('');
     }
-    afficher();
+
+    window.whatsapp = function(phone, name, pickup, delivery, amount) {
+      const msg = encodeURIComponent(`Bonjour ${name}, votre commande Djorou Express (${pickup} → ${delivery}, ${amount} FCFA) est en cours.`);
+      window.open(`https://wa.me/${phone.replace(/[^0-9]/g,'')}?text=${msg}`, '_blank');
+    };
+
+    window.openMap = function(pickup, delivery) {
+      window.open(`https://www.google.com/maps/dir/${encodeURIComponent(pickup)}/${encodeURIComponent(delivery)}`, '_blank');
+    };
+
+    window.loginAdmin = function() {
+      if (document.getElementById('admin-code').value !== ADMIN_CODE) return toast("Code incorrect");
+      document.getElementById('admin-content').style.display = 'block';
+      const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+      onSnapshot(q, snap => {
+        const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderAdminOrders(list);
+      }, err => {
+        document.getElementById('admin-orders').innerHTML = '<div class="empty">Erreur : ' + err.message + '</div>';
+      });
+    };
+
+    function renderAdminOrders(list) {
+      const div = document.getElementById('admin-orders');
+      if (!list.length) return div.innerHTML = '<div class="empty">Aucune commande</div>';
+      div.innerHTML = list.map(o => {
+        const st = STATUS[o.status] || STATUS.en_attente;
+        const date = o.createdAt?.toDate?.().toLocaleString('fr-FR') || '';
+        return `
+          <div class="order ${st.cls}">
+            <div class="order-header">
+              <span class="order-status">${st.label}</span>
+              <span class="order-price">${o.amount} FCFA</span>
+            </div>
+            <div class="order-lines">👤 ${o.name} — 📞 ${o.phone}<br>📍 ${o.pickup} → ${o.delivery}${o.notes ? '<br>📝 ' + o.notes : ''}</div>
+            <div class="order-meta">${date}</div>
+            <div class="btn-row">
+              <button class="btn-status" onclick="setStatus('${o.id}','en_route')">🚗 En route</button>
+              <button class="btn-status" onclick="setStatus('${o.id}','livree')">✅ Livrée</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    window.setStatus = async function(id, status) {
+      try {
+        await updateDoc(doc(db, "orders", id), { status });
+        toast("Statut mis à jour");
+      } catch (e) {
+        toast("Erreur : " + e.message);
+      }
+    };
+
+    let toastTimer;
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.style.display = 'none', 3000);
+    }
   </script>
 </body>
 </html>
