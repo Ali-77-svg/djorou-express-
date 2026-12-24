@@ -1,0 +1,17 @@
+{
+  "name": "Djorou Express",
+  "short_name": "Djorou",
+  "description": "Livraison rapide et fiable à N'Djamena",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#2563eb",
+  "theme_color": "#2563eb",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://ui-avatars.com/api/?name=D+E&background=2563eb&color=fff&size=512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
