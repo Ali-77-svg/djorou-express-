@@ -28,7 +28,7 @@
       <h2>📦 Nouvelle commande</h2>
       <input id="pickup" placeholder="Adresse de récupération">
       <input id="delivery" placeholder="Adresse de livraison">
-      <input id="price" type="number" placeholder="Montant (€)">
+      <input id="price" type="number" placeholder="Montant (FCFA)">
       <button onclick="commander()">Commander</button>
     </div>
     <div class="card">
@@ -56,7 +56,7 @@
       if (!orders.length) { div.innerHTML = '<em style="color:#64748b">Aucune commande</em>'; return; }
       div.innerHTML = orders.reverse().map(o => `
         <div class="order">
-          <span class="price">${o.price}€</span>
+          <span class="price">${o.price}FCFA</span>
           <strong>${o.status}</strong>
           📍 ${o.pickup} → ${o.delivery}<br>
           <small style="color:#64748b">${o.date}</small>
