@@ -237,9 +237,7 @@ fetch('https://ntfy.sh/djorou-express-ali2026', {
               <button class="btn-whatsapp" onclick="whatsapp('${o.phone}','${o.name}','${o.pickup}','${o.delivery}',${o.amount})">💬 WhatsApp</button>
               <button class="btn-map" onclick="openMap('${o.pickup}','${o.delivery}')">🗺️ Carte</button>
             </div>
-            ${o.driverLocation ? `<div class="btn-row"><a href="https://www.google.com/maps?q=${o.driverLocation.lat},${o.driverLocation.lng}" target="_blank" class="btn-map" style="text-align:center;padding:10px;text-decoration:none;display:block;border-radius:8px;">📍 Voir le livreur sur la carte</a></div>` : ''}
-          </div>`;
-      }).join('');
+            ${${o.driverLocation ? `<div class="btn-row"><button class="btn-map" onclick="showMap(${o.driverLocation.lat}, ${o.driverLocation.lng})">📍 Voir le livreur sur la carte</button></div>` : ''}
     }
 
     window.whatsapp = function(phone, name, pickup, delivery, amount) {
