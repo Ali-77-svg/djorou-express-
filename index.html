@@ -234,7 +234,8 @@ fetch('https://ntfy.sh/djorou-express-ali2026', {
 
     function renderOrders(list) {
       const div = document.getElementById('orders-list');
-      if (!list.length) return div.innerHTML = '<div class="empty">Aucune commande</div>';
+      if (!list.length) const nbCommandes = list.length;
+const prochaineGratuite = nbCommandes > 0 ? (5 - (nbCommandes % 5)) : 5;return div.innerHTML = '<div class="empty">Aucune commande</div>';
       div.innerHTML = list.map(o => {
         const st = STATUS[o.status] || STATUS.en_attente;
         const date = o.createdAt?.toDate?.().toLocaleString('fr-FR') || '';
