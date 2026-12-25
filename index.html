@@ -203,6 +203,10 @@ const NTFY_TOPIC = "djorou-express-ali2026";
         }).catch(() => {});
 
         toast("✅ Commande enregistrée !");
+        fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+  method: 'POST',
+  body: `🔔 Nouvelle commande de ${name}\n📍 ${pickup} → ${delivery}\n💰 ${amount} FCFA\n📞 ${phone}`
+}).catch(() => {});
         ['name','phone','pickup','delivery','notes'].forEach(id => document.getElementById(id).value = '');
         switchTab('orders');
       } catch (e) {
