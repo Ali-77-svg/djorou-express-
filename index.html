@@ -318,5 +318,120 @@
       toastTimer = setTimeout(() => t.style.display = 'none', 3000);
     }
   </script>
+  <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Affiche Djorou Express</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #e2e8f0; padding: 20px; }
+    .flyer {
+      max-width: 500px; margin: 0 auto;
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      border-radius: 24px; padding: 40px 30px; color: white;
+      text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      position: relative; overflow: hidden;
+    }
+    .flyer::before {
+      content: ''; position: absolute; top: -60px; right: -60px;
+      width: 200px; height: 200px; background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+    .flyer::after {
+      content: ''; position: absolute; bottom: -80px; left: -80px;
+      width: 250px; height: 250px; background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+    .content { position: relative; z-index: 1; }
+    .truck-icon {
+      font-size: 60px; margin-bottom: 10px;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    h1 { font-size: 42px; font-weight: 900; letter-spacing: -1px; margin-bottom: 8px; }
+    .tagline { font-size: 16px; opacity: 0.95; margin-bottom: 24px; font-weight: 500; }
+    .badge {
+      display: inline-block; background: #fbbf24; color: #78350f;
+      padding: 8px 20px; border-radius: 30px; font-weight: 800;
+      font-size: 14px; margin-bottom: 24px; letter-spacing: 0.5px;
+    }
+    .qr-container {
+      background: white; padding: 16px; border-radius: 20px;
+      display: inline-block; margin: 20px 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .qr-container img { width: 220px; height: 220px; display: block; }
+    .scan-text {
+      font-size: 18px; font-weight: 700; margin-top: 8px; letter-spacing: 0.5px;
+    }
+    .features {
+      display: flex; flex-direction: column; gap: 12px;
+      margin: 24px 0; text-align: left;
+      background: rgba(255,255,255,0.12); padding: 20px;
+      border-radius: 16px; backdrop-filter: blur(10px);
+    }
+    .feature { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+    .feature-icon { font-size: 24px; }
+    .price-box {
+      background: white; color: #2563eb; padding: 20px;
+      border-radius: 16px; margin-top: 20px;
+    }
+    .price-label { font-size: 14px; font-weight: 600; color: #64748b; }
+    .price { font-size: 44px; font-weight: 900; line-height: 1; }
+    .price-sub { font-size: 13px; color: #64748b; margin-top: 4px; }
+    .contact {
+      background: #1e293b; color: white; padding: 16px;
+      border-radius: 16px; margin-top: 16px; font-size: 15px;
+    }
+    .contact-wa { font-size: 20px; font-weight: 800; margin-top: 4px; }
+    .website { font-size: 13px; opacity: 0.8; margin-top: 12px; word-break: break-all; }
+    .footer {
+      font-size: 11px; opacity: 0.7; margin-top: 20px;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="flyer">
+    <div class="content">
+      <div class="truck-icon">🚚</div>
+      <h1>DJOROU EXPRESS</h1>
+      <p class="tagline">Livraison rapide et fiable à N'Djamena</p>
+      <div class="badge">⚡ NOUVEAU À N'DJAMENA</div>
+
+      <div class="features">
+        <div class="feature"><span class="feature-icon">⏱️</span> Livraison en moins de 30 min</div>
+        <div class="feature"><span class="feature-icon">📍</span> Suivi GPS en temps réel</div>
+        <div class="feature"><span class="feature-icon">💬</span> Contact WhatsApp direct</div>
+        <div class="feature"><span class="feature-icon">💳</span> Espèces / Airtel / Moov Money</div>
+      </div>
+
+      <div class="qr-container">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=440x440&data=https://djorou-express.vercel.app/&color=2563eb&bgcolor=ffffff" alt="QR Code Djorou Express">
+      </div>
+      <p class="scan-text">📲 SCANNEZ POUR COMMANDER</p>
+
+      <div class="price-box">
+        <div class="price-label">À PARTIR DE</div>
+        <div class="price">1 000 FCFA</div>
+        <div class="price-sub">livraison N'Djamena centre</div>
+      </div>
+
+      <div class="contact">
+        <div>📱 Commandez par WhatsApp</div>
+        <div class="contact-wa">+235 66 19 77 66</div>
+      </div>
+
+      <div class="website">🌐 djorou-express.vercel.app</div>
+      <div class="footer">© 2026 Djorou Express SAS — N'Djamena, Tchad</div>
+    </div>
+  </div>
+</body>
+</html>
 </body>
 </html>
