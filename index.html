@@ -232,7 +232,13 @@ fetch('https://ntfy.sh/djorou-express-ali2026', {
       moov: '📱 Moov Money'
     };
 
-    function renderOrders(list) {
+    function renderOrders(list) {const loyaltyDiv = document.getElementById('loyalty');
+if (loyaltyDiv) {
+  const nb = list.length;
+  const restant = 5 - (nb % 5);
+  const bonus = (nb > 0 && nb % 5 === 0) ? '🎉 Félicitations ! Votre prochaine livraison est GRATUITE !' : `🎁 Plus que ${restant} commande${restant > 1 ? 's' : ''} pour une livraison gratuite !`;
+  loyaltyDiv.innerHTML = bonus;
+}
       const div = document.getElementById('orders-list');
       if (!list.length) const nbCommandes = list.length;
 const prochaineGratuite = nbCommandes > 0 ? (5 - (nbCommandes % 5)) : 5;return div.innerHTML = '<div class="empty">Aucune commande</div>';
