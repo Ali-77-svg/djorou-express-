@@ -263,7 +263,32 @@
       });
     };
 
-    function renderAdminOrders(list) {
+    function renderAdminOrders(list) 
+   const statsDiv = document.getElementById('admin-stats');
+if (statsDiv) {
+  const total = list.reduce((s, o) => s + (o.amount || 0), 0);
+  const livrees = list.filter(o => o.status === 'livree');
+  const enCours = list.filter(o => o.status === 'en_route' || o.status === 'en_attente');
+  const commission = livrees.reduce((s, o) => s + (o.amount || 0) * 0.15, 0);
+  statsDiv.innerHTML = `
+    <div style="background:#eff6ff;padding:12px;border-radius:10px;">
+      <div style="font-size:11px;color:#64748b;">📦 Total commandes</div>
+      <div style="font-size:20px;font-weight:bold;">${list.length}</div>
+    </div>
+    <div style="background:#fef3c7;padding:12px;border-radius:10px;">
+      <div style="font-size:11px;color:#78350f;">🚗 En cours</div>
+      <div style="font-size:20px;font-weight:bold;">${enCours.length}</div>
+    </div>
+    <div style="background:#f0fdf4;padding:12px;border-radius:10px;">
+      <div style="font-size:11px;color:#166534;">💰 CA total</div>
+      <div style="font-size:20px;font-weight:bold;">${total} FCFA</div>
+    </div>
+    <div style="background:#dcfce7;padding:12px;border-radius:10px;">
+      <div style="font-size:11px;color:#166534;">💵 Votre commission (15%)</div>
+      <div style="font-size:20px;font-weight:bold;color:#16a34a;">${Math.round(commission)} FCFA</div>
+    </div>
+  `;
+} {
       const div = document.getElementById('admin-orders');
       if (!list.length) return div.innerHTML = '<div class="empty">Aucune commande</div>';
       div.innerHTML = list.map(o => {
