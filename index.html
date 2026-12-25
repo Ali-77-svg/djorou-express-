@@ -138,7 +138,7 @@
     const ADMIN_CODE = "DjorouAdmin2026!";
     const NTFY_TOPIC = "djorou-express-ali2026";
     let currentUserId = null;
-const NTFY_TOPIC = "djorou-express-ali2026";
+
     signInAnonymously(auth).then(cred => {
       currentUserId = cred.user.uid;
       initFirestore();
@@ -203,11 +203,6 @@ const NTFY_TOPIC = "djorou-express-ali2026";
         }).catch(() => {});
 
         toast("✅ Commande enregistrée !");
-        fetch(`notify.html?msg=${encodeURIComponent('Nouvelle commande de ' + name + ' - ' + pickup + ' vers ' + delivery + ' - ' + amount + ' FCFA')}`);
-        fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
-  method: 'POST',
-  body: `🔔 Nouvelle commande de ${name}\n📍 ${pickup} → ${delivery}\n💰 ${amount} FCFA\n📞 ${phone}`
-}).catch(() => {});
         ['name','phone','pickup','delivery','notes'].forEach(id => document.getElementById(id).value = '');
         switchTab('orders');
       } catch (e) {
