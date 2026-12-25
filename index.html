@@ -201,7 +201,10 @@
           method: 'POST',
           body: `🔔 Nouvelle commande de ${name}\n📍 ${pickup} → ${delivery}\n💰 ${amount} FCFA\n📞 ${phone}`
         }).catch(() => {});
-
+     fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+  method: 'POST',
+  body: `🔔 Nouvelle commande de ${name}\n📍 ${pickup} → ${delivery}\n💰 ${amount} FCFA\n📞 ${phone}`
+}).catch(() => {});
         toast("✅ Commande enregistrée !");
         ['name','phone','pickup','delivery','notes'].forEach(id => document.getElementById(id).value = '');
         switchTab('orders');
