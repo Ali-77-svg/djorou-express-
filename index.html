@@ -256,5 +256,58 @@
       toastTimer = setTimeout(() => t.style.display = 'none', 3000);
     }
   </script>
+  <script>
+  // Créer une icône camion Djorou Express en canvas
+  function createIcon() {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    const ctx = c.getContext('2d');
+    // Fond dégradé bleu-violet
+    const g = ctx.createLinearGradient(0, 0, 512, 512);
+    g.addColorStop(0, '#2563eb');
+    g.addColorStop(1, '#7c3aed');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 512, 512);
+    // Camion blanc
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.roundRect(96, 180, 200, 140, 16);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(296, 210);
+    ctx.lineTo(370, 210);
+    ctx.lineTo(410, 260);
+    ctx.lineTo(410, 320);
+    ctx.lineTo(296, 320);
+    ctx.closePath();
+    ctx.fill();
+    // Roues
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath(); ctx.arc(156, 340, 34, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(356, 340, 34, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(156, 340, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(356, 340, 12, 0, Math.PI * 2); ctx.fill();
+    // Lignes de vitesse jaunes
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 12;
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(30, 210); ctx.lineTo(80, 210); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(20, 250); ctx.lineTo(80, 250); ctx.stroke();
+    return c.toDataURL('image/png');
+  }
+
+  const iconUrl = createIcon();
+  // Remplacer l'icône du manifest dynamiquement
+  const link = document.createElement('link');
+  link.rel = 'apple-touch-icon';
+  link.href = iconUrl;
+  document.head.appendChild(link);
+  const fav = document.createElement('link');
+  fav.rel = 'icon';
+  fav.href = iconUrl;
+  document.head.appendChild(fav);
+  localStorage.setItem('djorouIcon', iconUrl);
+</script>
 </body>
 </html>
