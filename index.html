@@ -7,6 +7,8 @@
   <title>Djorou Express - Livraison N'Djamena</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='96' fill='url(%23g)'/%3E%3Crect x='96' y='180' width='200' height='140' rx='16' fill='white'/%3E%3Cpath d='M296 210 L370 210 L410 260 L410 320 L296 320 Z' fill='white'/%3E%3Ccircle cx='156' cy='340' r='34' fill='%231e293b'/%3E%3Ccircle cx='356' cy='340' r='34' fill='%231e293b'/%3E%3Ccircle cx='156' cy='340' r='12' fill='white'/%3E%3Ccircle cx='356' cy='340' r='12' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; padding-bottom: 40px; }
@@ -42,8 +44,7 @@
     .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: 12px 20px; border-radius: 10px; font-size: 14px; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
     .payment-info { background: #fef3c7; padding: 10px; border-radius: 8px; font-size: 13px; color: #78350f; margin-top: 8px; }
   </style>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script></head>
+</head>
 <body>
   <header>
     <h1>🚚 Djorou Express</h1>
@@ -84,8 +85,9 @@
     <div id="view-orders" style="display:none">
       <div class="card">
         <h2>📋 Mes commandes</h2>
+        <div id="loyalty" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);color:white;padding:14px;border-radius:12px;margin-bottom:12px;font-size:14px;font-weight:600;"></div>
         <div id="orders-list" class="loading">Chargement...</div>
-      </div><div id="loyalty" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);color:white;padding:14px;border-radius:12px;margin-bottom:12px;font-size:14px;font-weight:600;"></div>
+      </div>
     </div>
 
     <div id="view-admin" style="display:none">
@@ -95,39 +97,27 @@
         <input id="admin-code" placeholder="Code admin" type="password">
         <button class="primary" onclick="loginAdmin()">Entrer</button>
         <div id="admin-content" style="display:none;margin-top:16px">
+          <div id="admin-stats" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;"></div>
           <h3 style="margin:0 0 10px">📋 Toutes les commandes</h3>
           <div id="admin-orders" class="loading">Chargement...</div>
         </div>
-        <div id="admin-stats" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;"></div>
       </div>
     </div>
   </main>
-<div id="map-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;align-items:center;justify-content:center;padding:20px;">
-  <div style="background:white;border-radius:16px;padding:10px;width:100%;max-width:500px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 6px;">
-      <strong>📍 Position du livreur</strong>
-      <button onclick="closeMap()" style="background:none;border:none;font-size:20px;">✕</button>
+
+  <div id="map-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;align-items:center;justify-content:center;padding:20px;">
+    <div style="background:white;border-radius:16px;padding:10px;width:100%;max-width:500px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 6px;">
+        <strong>📍 Position du livreur</strong>
+        <button onclick="closeMap()" style="background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
+      </div>
+      <div id="map" style="height:400px;border-radius:12px;"></div>
     </div>
-    <div id="map" style="height:400px;border-radius:12px;"></div>
   </div>
-</div>
+
   <div id="toast" class="toast" style="display:none"></div>
 
-  <script type="module">let mapInstance = null;
-window.showMap = function(lat, lng) {
-  document.getElementById('map-modal').style.display = 'flex';
-  setTimeout(() => {
-    if (mapInstance) mapInstance.remove();
-    mapInstance = L.map('map').setView([lat, lng], 15);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap'
-    }).addTo(mapInstance);
-    L.marker([lat, lng]).addTo(mapInstance).bindPopup('🚚 Votre livreur').openPopup();
-  }, 100);
-};
-window.closeMap = function() {
-  document.getElementById('map-modal').style.display = 'none';
-};
+  <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
     import { getFirestore, collection, addDoc, query, where, orderBy, onSnapshot, doc, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
     import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
@@ -145,8 +135,8 @@ window.closeMap = function() {
     const db = getFirestore(app);
     const auth = getAuth(app);
 
-    // 🔐 CODE ADMIN MODIFIÉ
     const ADMIN_CODE = "DjorouAdmin2026!";
+    const NTFY_TOPIC = "djorou-express-ali2026";
     let currentUserId = null;
 
     signInAnonymously(auth).then(cred => {
@@ -176,15 +166,14 @@ window.closeMap = function() {
       });
     };
 
-    // Afficher les infos de paiement mobile money
     document.getElementById('payment').addEventListener('change', function() {
       const info = document.getElementById('payment-info');
       if (this.value === 'airtel') {
         info.style.display = 'block';
-        info.innerHTML = '📱 <b>Airtel Money :</b> Envoyez le montant au <b>+235 66 19 77 66</b> (Djorou Express) puis indiquez le numéro de transaction dans les notes.';
+        info.innerHTML = '📱 <b>Airtel Money :</b> Envoyez le montant au <b>+235 66 19 77 66</b> puis indiquez le numéro de transaction dans les notes.';
       } else if (this.value === 'moov') {
         info.style.display = 'block';
-        info.innerHTML = '📱 <b>Moov Money :</b> Envoyez le montant au <b>+235 66 19 77 66</b> (Djorou Express) puis indiquez le numéro de transaction dans les notes.';
+        info.innerHTML = '📱 <b>Moov Money :</b> Envoyez le montant au <b>+235 66 19 77 66</b> puis indiquez le numéro de transaction dans les notes.';
       } else {
         info.style.display = 'none';
       }
@@ -202,15 +191,18 @@ window.closeMap = function() {
       if (!name || !phone || !pickup || !delivery) return toast("Remplis tous les champs");
       if (!currentUserId) return toast("Connexion en cours, réessaie");
 
-      try {// 🔔 Envoyer une notification au patron
-fetch('https://ntfy.sh/djorou-express-ali2026', {
-  method: 'POST',
-  body: `🔔 Nouvelle commande de ${name}\n📍 ${pickup} → ${delivery}\n💰 ${amount} FCFA\n📞 ${phone}`
-}).catch(() => {});
+      try {
         await addDoc(collection(db, "orders"), {
           clientId: currentUserId, name, phone, pickup, delivery, amount, payment, notes,
           status: "en_attente", createdAt: serverTimestamp()
         });
+
+        // 🔔 Notification push vers ton iPhone (via ntfy)
+        fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+          method: 'POST',
+          body: `🔔 Nouvelle commande de ${name}\n📍 ${pickup} → ${delivery}\n💰 ${amount} FCFA\n📞 ${phone}`
+        }).catch(() => {});
+
         toast("✅ Commande enregistrée !");
         ['name','phone','pickup','delivery','notes'].forEach(id => document.getElementById(id).value = '');
         switchTab('orders');
@@ -232,16 +224,19 @@ fetch('https://ntfy.sh/djorou-express-ali2026', {
       moov: '📱 Moov Money'
     };
 
-    function renderOrders(list) {const loyaltyDiv = document.getElementById('loyalty');
-if (loyaltyDiv) {
-  const nb = list.length;
-  const restant = 5 - (nb % 5);
-  const bonus = (nb > 0 && nb % 5 === 0) ? '🎉 Félicitations ! Votre prochaine livraison est GRATUITE !' : `🎁 Plus que ${restant} commande${restant > 1 ? 's' : ''} pour une livraison gratuite !`;
-  loyaltyDiv.innerHTML = bonus;
-}
+    function renderOrders(list) {
+      const loyaltyDiv = document.getElementById('loyalty');
+      if (loyaltyDiv) {
+        const nb = list.length;
+        const restant = 5 - (nb % 5);
+        const bonus = (nb > 0 && nb % 5 === 0)
+          ? '🎉 Félicitations ! Votre prochaine livraison est GRATUITE !'
+          : `🎁 Plus que ${restant} commande${restant > 1 ? 's' : ''} pour une livraison gratuite !`;
+        loyaltyDiv.innerHTML = bonus;
+      }
+
       const div = document.getElementById('orders-list');
-      if (!list.length) const nbCommandes = list.length;
-const prochaineGratuite = nbCommandes > 0 ? (5 - (nbCommandes % 5)) : 5;return div.innerHTML = '<div class="empty">Aucune commande</div>';
+      if (!list.length) return div.innerHTML = '<div class="empty">Aucune commande</div>';
       div.innerHTML = list.map(o => {
         const st = STATUS[o.status] || STATUS.en_attente;
         const date = o.createdAt?.toDate?.().toLocaleString('fr-FR') || '';
@@ -256,9 +251,11 @@ const prochaineGratuite = nbCommandes > 0 ? (5 - (nbCommandes % 5)) : 5;return d
             <div class="order-meta">${date}</div>
             <div class="btn-row">
               <button class="btn-whatsapp" onclick="whatsapp('${o.phone}','${o.name}','${o.pickup}','${o.delivery}',${o.amount})">💬 WhatsApp</button>
-              <button class="btn-map" onclick="openMap('${o.pickup}','${o.delivery}')">🗺️ Carte</button>
+              <button class="btn-map" onclick="openMap('${o.pickup}','${o.delivery}')">🗺️ Itinéraire</button>
             </div>
-            ${${o.driverLocation ? `<div class="btn-row"><button class="btn-map" onclick="showMap(${o.driverLocation.lat}, ${o.driverLocation.lng})">📍 Voir le livreur sur la carte</button></div>` : ''}
+            ${o.driverLocation ? `<div class="btn-row"><button class="btn-map" onclick="showMap(${o.driverLocation.lat}, ${o.driverLocation.lng})">📍 Voir le livreur sur la carte</button></div>` : ''}
+          </div>`;
+      }).join('');
     }
 
     window.whatsapp = function(phone, name, pickup, delivery, amount) {
@@ -278,7 +275,6 @@ const prochaineGratuite = nbCommandes > 0 ? (5 - (nbCommandes % 5)) : 5;return d
       const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
       onSnapshot(q, snap => {
         const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        // 🔔 Notification sonore pour nouvelle commande
         const newOnes = list.filter(o => !knownOrders.has(o.id));
         if (knownOrders.size > 0 && newOnes.length > 0) {
           try {
@@ -295,32 +291,33 @@ const prochaineGratuite = nbCommandes > 0 ? (5 - (nbCommandes % 5)) : 5;return d
       });
     };
 
-    function renderAdminOrders(list) 
-   const statsDiv = document.getElementById('admin-stats');
-if (statsDiv) {
-  const total = list.reduce((s, o) => s + (o.amount || 0), 0);
-  const livrees = list.filter(o => o.status === 'livree');
-  const enCours = list.filter(o => o.status === 'en_route' || o.status === 'en_attente');
-  const commission = livrees.reduce((s, o) => s + (o.amount || 0) * 0.15, 0);
-  statsDiv.innerHTML = `
-    <div style="background:#eff6ff;padding:12px;border-radius:10px;">
-      <div style="font-size:11px;color:#64748b;">📦 Total commandes</div>
-      <div style="font-size:20px;font-weight:bold;">${list.length}</div>
-    </div>
-    <div style="background:#fef3c7;padding:12px;border-radius:10px;">
-      <div style="font-size:11px;color:#78350f;">🚗 En cours</div>
-      <div style="font-size:20px;font-weight:bold;">${enCours.length}</div>
-    </div>
-    <div style="background:#f0fdf4;padding:12px;border-radius:10px;">
-      <div style="font-size:11px;color:#166534;">💰 CA total</div>
-      <div style="font-size:20px;font-weight:bold;">${total} FCFA</div>
-    </div>
-    <div style="background:#dcfce7;padding:12px;border-radius:10px;">
-      <div style="font-size:11px;color:#166534;">💵 Votre commission (15%)</div>
-      <div style="font-size:20px;font-weight:bold;color:#16a34a;">${Math.round(commission)} FCFA</div>
-    </div>
-  `;
-} {
+    function renderAdminOrders(list) {
+      const statsDiv = document.getElementById('admin-stats');
+      if (statsDiv) {
+        const total = list.reduce((s, o) => s + (o.amount || 0), 0);
+        const livrees = list.filter(o => o.status === 'livree');
+        const enCours = list.filter(o => o.status === 'en_route' || o.status === 'en_attente');
+        const commission = livrees.reduce((s, o) => s + (o.amount || 0) * 0.15, 0);
+        statsDiv.innerHTML = `
+          <div style="background:#eff6ff;padding:12px;border-radius:10px;">
+            <div style="font-size:11px;color:#64748b;">📦 Total commandes</div>
+            <div style="font-size:20px;font-weight:bold;">${list.length}</div>
+          </div>
+          <div style="background:#fef3c7;padding:12px;border-radius:10px;">
+            <div style="font-size:11px;color:#78350f;">🚗 En cours</div>
+            <div style="font-size:20px;font-weight:bold;">${enCours.length}</div>
+          </div>
+          <div style="background:#f0fdf4;padding:12px;border-radius:10px;">
+            <div style="font-size:11px;color:#166534;">💰 CA total</div>
+            <div style="font-size:20px;font-weight:bold;">${total} FCFA</div>
+          </div>
+          <div style="background:#dcfce7;padding:12px;border-radius:10px;">
+            <div style="font-size:11px;color:#166534;">💵 Ta commission (15%)</div>
+            <div style="font-size:20px;font-weight:bold;color:#16a34a;">${Math.round(commission)} FCFA</div>
+          </div>
+        `;
+      }
+
       const div = document.getElementById('admin-orders');
       if (!list.length) return div.innerHTML = '<div class="empty">Aucune commande</div>';
       div.innerHTML = list.map(o => {
@@ -367,6 +364,22 @@ if (statsDiv) {
       }, () => toast('Autorise la localisation'));
     };
 
+    let mapInstance = null;
+    window.showMap = function(lat, lng) {
+      document.getElementById('map-modal').style.display = 'flex';
+      setTimeout(() => {
+        if (mapInstance) mapInstance.remove();
+        mapInstance = L.map('map').setView([lat, lng], 15);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© OpenStreetMap'
+        }).addTo(mapInstance);
+        L.marker([lat, lng]).addTo(mapInstance).bindPopup('🚚 Votre livreur').openPopup();
+      }, 100);
+    };
+    window.closeMap = function() {
+      document.getElementById('map-modal').style.display = 'none';
+    };
+
     let toastTimer;
     function toast(msg) {
       const t = document.getElementById('toast');
@@ -376,119 +389,5 @@ if (statsDiv) {
       toastTimer = setTimeout(() => t.style.display = 'none', 3000);
     }
   </script>
-  <!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Affiche Djorou Express</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: #e2e8f0; padding: 20px; }
-    .flyer {
-      max-width: 500px; margin: 0 auto;
-      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
-      border-radius: 24px; padding: 40px 30px; color: white;
-      text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-      position: relative; overflow: hidden;
-    }
-    .flyer::before {
-      content: ''; position: absolute; top: -60px; right: -60px;
-      width: 200px; height: 200px; background: rgba(255,255,255,0.08);
-      border-radius: 50%;
-    }
-    .flyer::after {
-      content: ''; position: absolute; bottom: -80px; left: -80px;
-      width: 250px; height: 250px; background: rgba(255,255,255,0.06);
-      border-radius: 50%;
-    }
-    .content { position: relative; z-index: 1; }
-    .truck-icon {
-      font-size: 60px; margin-bottom: 10px;
-      animation: bounce 2s infinite;
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-    h1 { font-size: 42px; font-weight: 900; letter-spacing: -1px; margin-bottom: 8px; }
-    .tagline { font-size: 16px; opacity: 0.95; margin-bottom: 24px; font-weight: 500; }
-    .badge {
-      display: inline-block; background: #fbbf24; color: #78350f;
-      padding: 8px 20px; border-radius: 30px; font-weight: 800;
-      font-size: 14px; margin-bottom: 24px; letter-spacing: 0.5px;
-    }
-    .qr-container {
-      background: white; padding: 16px; border-radius: 20px;
-      display: inline-block; margin: 20px 0;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-    }
-    .qr-container img { width: 220px; height: 220px; display: block; }
-    .scan-text {
-      font-size: 18px; font-weight: 700; margin-top: 8px; letter-spacing: 0.5px;
-    }
-    .features {
-      display: flex; flex-direction: column; gap: 12px;
-      margin: 24px 0; text-align: left;
-      background: rgba(255,255,255,0.12); padding: 20px;
-      border-radius: 16px; backdrop-filter: blur(10px);
-    }
-    .feature { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
-    .feature-icon { font-size: 24px; }
-    .price-box {
-      background: white; color: #2563eb; padding: 20px;
-      border-radius: 16px; margin-top: 20px;
-    }
-    .price-label { font-size: 14px; font-weight: 600; color: #64748b; }
-    .price { font-size: 44px; font-weight: 900; line-height: 1; }
-    .price-sub { font-size: 13px; color: #64748b; margin-top: 4px; }
-    .contact {
-      background: #1e293b; color: white; padding: 16px;
-      border-radius: 16px; margin-top: 16px; font-size: 15px;
-    }
-    .contact-wa { font-size: 20px; font-weight: 800; margin-top: 4px; }
-    .website { font-size: 13px; opacity: 0.8; margin-top: 12px; word-break: break-all; }
-    .footer {
-      font-size: 11px; opacity: 0.7; margin-top: 20px;
-      text-transform: uppercase; letter-spacing: 1px;
-    }
-  </style>
-</head>
-<body>
-  <div class="flyer">
-    <div class="content">
-      <div class="truck-icon">🚚</div>
-      <h1>DJOROU EXPRESS</h1>
-      <p class="tagline">Livraison rapide et fiable à N'Djamena</p>
-      <div class="badge">⚡ NOUVEAU À N'DJAMENA</div>
-
-      <div class="features">
-        <div class="feature"><span class="feature-icon">⏱️</span> Livraison en moins de 30 min</div>
-        <div class="feature"><span class="feature-icon">📍</span> Suivi GPS en temps réel</div>
-        <div class="feature"><span class="feature-icon">💬</span> Contact WhatsApp direct</div>
-        <div class="feature"><span class="feature-icon">💳</span> Espèces / Airtel / Moov Money</div>
-      </div>
-
-      <div class="qr-container">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=440x440&data=https://djorou-express.vercel.app/&color=2563eb&bgcolor=ffffff" alt="QR Code Djorou Express">
-      </div>
-      <p class="scan-text">📲 SCANNEZ POUR COMMANDER</p>
-
-      <div class="price-box">
-        <div class="price-label">À PARTIR DE</div>
-        <div class="price">1 000 FCFA</div>
-        <div class="price-sub">livraison N'Djamena centre</div>
-      </div>
-
-      <div class="contact">
-        <div>📱 Commandez par WhatsApp</div>
-        <div class="contact-wa">+235 66 19 77 66</div>
-      </div>
-      <div class="website">🌐 djorou-express.vercel.app</div>
-      <div class="footer">© 2026 Djorou Express SAS — N'Djamena, Tchad</div>
-    </div>
-  </div>
-</body>
-</html>
 </body>
 </html>
