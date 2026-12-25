@@ -102,7 +102,15 @@
       </div>
     </div>
   </main>
-
+<div id="map-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:white;border-radius:16px;padding:10px;width:100%;max-width:500px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 6px;">
+      <strong>📍 Position du livreur</strong>
+      <button onclick="closeMap()" style="background:none;border:none;font-size:20px;">✕</button>
+    </div>
+    <div id="map" style="height:400px;border-radius:12px;"></div>
+  </div>
+</div>
   <div id="toast" class="toast" style="display:none"></div>
 
   <script type="module">
