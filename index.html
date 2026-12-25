@@ -179,7 +179,11 @@
       if (!name || !phone || !pickup || !delivery) return toast("Remplis tous les champs");
       if (!currentUserId) return toast("Connexion en cours, réessaie");
 
-      try {
+      try {// 🔔 Envoyer une notification au patron
+fetch('https://ntfy.sh/djorou-express-ali2026', {
+  method: 'POST',
+  body: `🔔 Nouvelle commande de ${name}\n📍 ${pickup} → ${delivery}\n💰 ${amount} FCFA\n📞 ${phone}`
+}).catch(() => {});
         await addDoc(collection(db, "orders"), {
           clientId: currentUserId, name, phone, pickup, delivery, amount, payment, notes,
           status: "en_attente", createdAt: serverTimestamp()
