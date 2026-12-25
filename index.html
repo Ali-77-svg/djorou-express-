@@ -113,7 +113,21 @@
 </div>
   <div id="toast" class="toast" style="display:none"></div>
 
-  <script type="module">
+  <script type="module">let mapInstance = null;
+window.showMap = function(lat, lng) {
+  document.getElementById('map-modal').style.display = 'flex';
+  setTimeout(() => {
+    if (mapInstance) mapInstance.remove();
+    mapInstance = L.map('map').setView([lat, lng], 15);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap'
+    }).addTo(mapInstance);
+    L.marker([lat, lng]).addTo(mapInstance).bindPopup('🚚 Votre livreur').openPopup();
+  }, 100);
+};
+window.closeMap = function() {
+  document.getElementById('map-modal').style.display = 'none';
+};
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
     import { getFirestore, collection, addDoc, query, where, orderBy, onSnapshot, doc, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
     import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
