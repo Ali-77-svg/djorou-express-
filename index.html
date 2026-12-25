@@ -1,1 +1,393 @@
 NTFY_TOPIC = "djorou-express-ali2026"
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>Djorou Express - Livraison N'Djamena</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='96' fill='url(%23g)'/%3E%3Crect x='96' y='180' width='200' height='140' rx='16' fill='white'/%3E%3Cpath d='M296 210 L370 210 L410 260 L410 320 L296 320 Z' fill='white'/%3E%3Ccircle cx='156' cy='340' r='34' fill='%231e293b'/%3E%3Ccircle cx='356' cy='340' r='34' fill='%231e293b'/%3E%3Ccircle cx='156' cy='340' r='12' fill='white'/%3E%3Ccircle cx='356' cy='340' r='12' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; padding-bottom: 40px; }
+    header { background: linear-gradient(135deg, #2563eb, #7c3aed); color: white; padding: 20px; text-align: center; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    header h1 { margin: 0; font-size: 22px; }
+    header p { margin: 5px 0 0; font-size: 13px; opacity: 0.9; }
+    nav { display: flex; background: white; border-bottom: 1px solid #e2e8f0; position: sticky; top: 68px; z-index: 9; }
+    nav button { flex: 1; padding: 14px 8px; background: none; border: none; font-size: 13px; font-weight: 600; color: #64748b; border-bottom: 3px solid transparent; cursor: pointer; }
+    nav button.active { color: #2563eb; border-bottom-color: #2563eb; }
+    main { max-width: 550px; margin: 16px auto; padding: 0 14px; }
+    .card { background: white; padding: 18px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 16px; }
+    .card h2 { margin: 0 0 12px; font-size: 17px; }
+    input, select, textarea { width: 100%; padding: 12px; margin: 6px 0; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; font-family: inherit; background: white; }
+    button.primary { width: 100%; padding: 14px; background: #2563eb; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; margin-top: 6px; cursor: pointer; }
+    button.primary:active { background: #1d4ed8; }
+    .order { border-left: 4px solid #2563eb; padding: 14px; background: #eff6ff; border-radius: 10px; margin-bottom: 12px; }
+    .order.livree { border-left-color: #16a34a; background: #f0fdf4; }
+    .order.enroute { border-left-color: #f59e0b; background: #fffbeb; }
+    .order.annulee { border-left-color: #ef4444; background: #fef2f2; opacity: 0.7; }
+    .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .order-status { font-weight: bold; font-size: 14px; }
+    .order-price { color: #16a34a; font-weight: bold; font-size: 15px; }
+    .order-lines { font-size: 14px; color: #334155; line-height: 1.6; }
+    .order-meta { font-size: 12px; color: #64748b; margin-top: 6px; }
+    .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-row button { flex: 1; padding: 8px; border-radius: 8px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-whatsapp { background: #25d366; color: white; }
+    .btn-map { background: #e2e8f0; color: #334155; }
+    .btn-status { background: #2563eb; color: white; }
+    .btn-gps { background: #7c3aed; color: white; }
+    .empty { text-align: center; color: #94a3b8; padding: 24px; font-style: italic; }
+    .loading { text-align: center; padding: 20px; color: #64748b; }
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: 12px 20px; border-radius: 10px; font-size: 14px; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    .payment-info { background: #fef3c7; padding: 10px; border-radius: 8px; font-size: 13px; color: #78350f; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚚 Djorou Express</h1>
+    <p>Livraison rapide et fiable à N'Djamena</p>
+  </header>
+
+  <nav>
+    <button id="tab-client" class="active" onclick="switchTab('client')">📦 Commander</button>
+    <button id="tab-orders" onclick="switchTab('orders')">📋 Mes commandes</button>
+    <button id="tab-admin" onclick="switchTab('admin')">🔐 Admin</button>
+  </nav>
+
+  <main>
+    <div id="view-client">
+      <div class="card">
+        <h2>📦 Nouvelle commande</h2>
+        <input id="name" placeholder="Votre nom">
+        <input id="phone" placeholder="Votre téléphone (WhatsApp)" type="tel">
+        <input id="pickup" placeholder="Adresse de récupération">
+        <input id="delivery" placeholder="Adresse de livraison">
+        <select id="amount">
+          <option value="1000">N'Djamena centre — 1 000 FCFA</option>
+          <option value="1500">Proche banlieue — 1 500 FCFA</option>
+          <option value="2000">Périphérie — 2 000 FCFA</option>
+          <option value="2500">Express urgent — 2 500 FCFA</option>
+        </select>
+        <select id="payment">
+          <option value="cash">💵 Paiement à la livraison (espèces)</option>
+          <option value="airtel">📱 Airtel Money</option>
+          <option value="moov">📱 Moov Money</option>
+        </select>
+        <div id="payment-info" class="payment-info" style="display:none"></div>
+        <textarea id="notes" placeholder="Notes : description du colis, instructions..." rows="2"></textarea>
+        <button class="primary" onclick="commander()">Commander</button>
+      </div>
+    </div>
+
+    <div id="view-orders" style="display:none">
+      <div class="card">
+        <h2>📋 Mes commandes</h2>
+        <div id="loyalty" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);color:white;padding:14px;border-radius:12px;margin-bottom:12px;font-size:14px;font-weight:600;"></div>
+        <div id="orders-list" class="loading">Chargement...</div>
+      </div>
+    </div>
+
+    <div id="view-admin" style="display:none">
+      <div class="card">
+        <h2>🔐 Espace Admin / Livreur</h2>
+        <p style="font-size:13px;color:#64748b;margin:0 0 10px">Entre le code secret.</p>
+        <input id="admin-code" placeholder="Code admin" type="password">
+        <button class="primary" onclick="loginAdmin()">Entrer</button>
+        <div id="admin-content" style="display:none;margin-top:16px">
+          <div id="admin-stats" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;"></div>
+          <h3 style="margin:0 0 10px">📋 Toutes les commandes</h3>
+          <div id="admin-orders" class="loading">Chargement...</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="map-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;align-items:center;justify-content:center;padding:20px;">
+    <div style="background:white;border-radius:16px;padding:10px;width:100%;max-width:500px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 6px;">
+        <strong>📍 Position du livreur</strong>
+        <button onclick="closeMap()" style="background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
+      </div>
+      <div id="map" style="height:400px;border-radius:12px;"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" style="display:none"></div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getFirestore, collection, addDoc, query, where, orderBy, onSnapshot, doc, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+    import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCWIvQVsx9rNgxBSgtVmiAWgXQRP5GK48g",
+      authDomain: "djorou-express.firebaseapp.com",
+      projectId: "djorou-express",
+      storageBucket: "djorou-express.firebasestorage.app",
+      messagingSenderId: "749330490970",
+      appId: "1:749330490970:web:7bcd32ada0fc4693595a63"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const ADMIN_CODE = "DjorouAdmin2026!";
+    const NTFY_TOPIC = "djorou-express-ali2026";
+    let currentUserId = null;
+
+    signInAnonymously(auth).then(cred => {
+      currentUserId = cred.user.uid;
+      initFirestore();
+    }).catch(err => {
+      console.error("Auth error:", err);
+      toast("Erreur connexion : " + err.message);
+    });
+
+    function initFirestore() {
+      const q = query(collection(db, "orders"), where("clientId", "==", currentUserId), orderBy("createdAt", "desc"));
+      onSnapshot(q, snap => {
+        const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderOrders(list);
+      }, err => {
+        console.error(err);
+        document.getElementById('orders-list').innerHTML = '<div class="empty">Erreur : ' + err.message + '</div>';
+      });
+    }
+
+    window.switchTab = function(tab) {
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      ['client','orders','admin'].forEach(t => {
+        document.getElementById('view-' + t).style.display = (t === tab) ? 'block' : 'none';
+      });
+    };
+
+    document.getElementById('payment').addEventListener('change', function() {
+      const info = document.getElementById('payment-info');
+      if (this.value === 'airtel') {
+        info.style.display = 'block';
+        info.innerHTML = '📱 <b>Airtel Money :</b> Envoyez le montant au <b>+235 66 19 77 66</b> puis indiquez le numéro de transaction dans les notes.';
+      } else if (this.value === 'moov') {
+        info.style.display = 'block';
+        info.innerHTML = '📱 <b>Moov Money :</b> Envoyez le montant au <b>+235 66 19 77 66</b> puis indiquez le numéro de transaction dans les notes.';
+      } else {
+        info.style.display = 'none';
+      }
+    });
+
+    window.commander = async function() {
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const pickup = document.getElementById('pickup').value.trim();
+      const delivery = document.getElementById('delivery').value.trim();
+      const amount = Number(document.getElementById('amount').value);
+      const payment = document.getElementById('payment').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      if (!name || !phone || !pickup || !delivery) return toast("Remplis tous les champs");
+      if (!currentUserId) return toast("Connexion en cours, réessaie");
+
+      try {
+        await addDoc(collection(db, "orders"), {
+          clientId: currentUserId, name, phone, pickup, delivery, amount, payment, notes,
+          status: "en_attente", createdAt: serverTimestamp()
+        });
+
+        fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+          method: 'POST',
+          body: `🔔 Nouvelle commande de ${name}\n📍 ${pickup} → ${delivery}\n💰 ${amount} FCFA\n📞 ${phone}`
+        }).catch(() => {});
+
+        toast("✅ Commande enregistrée !");
+        ['name','phone','pickup','delivery','notes'].forEach(id => document.getElementById(id).value = '');
+        switchTab('orders');
+      } catch (e) {
+        toast("Erreur : " + e.message);
+      }
+    };
+
+    const STATUS = {
+      en_attente: { label: "⏳ En attente", cls: "" },
+      en_route:  { label: "🚗 En route", cls: "enroute" },
+      livree:    { label: "✅ Livrée", cls: "livree" },
+      annulee:   { label: "❌ Annulée", cls: "annulee" }
+    };
+
+    const PAYMENT_LABEL = {
+      cash: '💵 Espèces',
+      airtel: '📱 Airtel Money',
+      moov: '📱 Moov Money'
+    };
+
+    function renderOrders(list) {
+      const loyaltyDiv = document.getElementById('loyalty');
+      if (loyaltyDiv) {
+        const nb = list.length;
+        const restant = 5 - (nb % 5);
+        const bonus = (nb > 0 && nb % 5 === 0)
+          ? '🎉 Félicitations ! Votre prochaine livraison est GRATUITE !'
+          : `🎁 Plus que ${restant} commande${restant > 1 ? 's' : ''} pour une livraison gratuite !`;
+        loyaltyDiv.innerHTML = bonus;
+      }
+
+      const div = document.getElementById('orders-list');
+      if (!list.length) return div.innerHTML = '<div class="empty">Aucune commande</div>';
+      div.innerHTML = list.map(o => {
+        const st = STATUS[o.status] || STATUS.en_attente;
+        const date = o.createdAt?.toDate?.().toLocaleString('fr-FR') || '';
+        const pay = PAYMENT_LABEL[o.payment] || '💵 Espèces';
+        return `
+          <div class="order ${st.cls}">
+            <div class="order-header">
+              <span class="order-status">${st.label}</span>
+              <span class="order-price">${o.amount} FCFA</span>
+            </div>
+            <div class="order-lines">📍 ${o.pickup} → ${o.delivery}<br>💳 ${pay}${o.notes ? '<br>📝 ' + o.notes : ''}</div>
+            <div class="order-meta">${date}</div>
+            <div class="btn-row">
+              <button class="btn-whatsapp" onclick="whatsapp('${o.phone}','${o.name}','${o.pickup}','${o.delivery}',${o.amount})">💬 WhatsApp</button>
+              <button class="btn-map" onclick="openMap('${o.pickup}','${o.delivery}')">🗺️ Itinéraire</button>
+            </div>
+            ${o.driverLocation ? `<div class="btn-row"><button class="btn-map" onclick="showMap(${o.driverLocation.lat}, ${o.driverLocation.lng})">📍 Voir le livreur sur la carte</button></div>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    window.whatsapp = function(phone, name, pickup, delivery, amount) {
+      const msg = encodeURIComponent(`Bonjour ${name}, votre commande Djorou Express (${pickup} → ${delivery}, ${amount} FCFA) est en cours.`);
+      window.open(`https://wa.me/${phone.replace(/[^0-9]/g,'')}?text=${msg}`, '_blank');
+    };
+
+    window.openMap = function(pickup, delivery) {
+      window.open(`https://www.google.com/maps/dir/${encodeURIComponent(pickup)}/${encodeURIComponent(delivery)}`, '_blank');
+    };
+
+    let knownOrders = new Set();
+
+    window.loginAdmin = function() {
+      if (document.getElementById('admin-code').value !== ADMIN_CODE) return toast("Code incorrect");
+      document.getElementById('admin-content').style.display = 'block';
+      const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+      onSnapshot(q, snap => {
+        const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const newOnes = list.filter(o => !knownOrders.has(o.id));
+        if (knownOrders.size > 0 && newOnes.length > 0) {
+          try {
+            const audio = new Audio('https://www.soundjay.com/buttons/beep-01a.mp3');
+            audio.play().catch(()=>{});
+            if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+          } catch(e) {}
+          toast('🔔 Nouvelle commande !');
+        }
+        newOnes.forEach(o => knownOrders.add(o.id));
+        renderAdminOrders(list);
+      }, err => {
+        document.getElementById('admin-orders').innerHTML = '<div class="empty">Erreur : ' + err.message + '</div>';
+      });
+    };
+
+    function renderAdminOrders(list) {
+      const statsDiv = document.getElementById('admin-stats');
+      if (statsDiv) {
+        const total = list.reduce((s, o) => s + (o.amount || 0), 0);
+        const livrees = list.filter(o => o.status === 'livree');
+        const enCours = list.filter(o => o.status === 'en_route' || o.status === 'en_attente');
+        const commission = livrees.reduce((s, o) => s + (o.amount || 0) * 0.15, 0);
+        statsDiv.innerHTML = `
+          <div style="background:#eff6ff;padding:12px;border-radius:10px;">
+            <div style="font-size:11px;color:#64748b;">📦 Total commandes</div>
+            <div style="font-size:20px;font-weight:bold;">${list.length}</div>
+          </div>
+          <div style="background:#fef3c7;padding:12px;border-radius:10px;">
+            <div style="font-size:11px;color:#78350f;">🚗 En cours</div>
+            <div style="font-size:20px;font-weight:bold;">${enCours.length}</div>
+          </div>
+          <div style="background:#f0fdf4;padding:12px;border-radius:10px;">
+            <div style="font-size:11px;color:#166534;">💰 CA total</div>
+            <div style="font-size:20px;font-weight:bold;">${total} FCFA</div>
+          </div>
+          <div style="background:#dcfce7;padding:12px;border-radius:10px;">
+            <div style="font-size:11px;color:#166534;">💵 Ta commission (15%)</div>
+            <div style="font-size:20px;font-weight:bold;color:#16a34a;">${Math.round(commission)} FCFA</div>
+          </div>
+        `;
+      }
+
+      const div = document.getElementById('admin-orders');
+      if (!list.length) return div.innerHTML = '<div class="empty">Aucune commande</div>';
+      div.innerHTML = list.map(o => {
+        const st = STATUS[o.status] || STATUS.en_attente;
+        const date = o.createdAt?.toDate?.().toLocaleString('fr-FR') || '';
+        const pay = PAYMENT_LABEL[o.payment] || '💵 Espèces';
+        return `
+          <div class="order ${st.cls}">
+            <div class="order-header">
+              <span class="order-status">${st.label}</span>
+              <span class="order-price">${o.amount} FCFA</span>
+            </div>
+            <div class="order-lines">👤 ${o.name} — 📞 ${o.phone}<br>📍 ${o.pickup} → ${o.delivery}<br>💳 ${pay}${o.notes ? '<br>📝 ' + o.notes : ''}</div>
+            <div class="order-meta">${date}</div>
+            <div class="btn-row">
+              <button class="btn-status" onclick="setStatus('${o.id}','en_route')">🚗 En route</button>
+              <button class="btn-status" onclick="setStatus('${o.id}','livree')">✅ Livrée</button>
+            </div>
+            <div class="btn-row">
+              <button class="btn-gps" onclick="shareLocation('${o.id}')">📍 Partager ma position</button>
+              <button class="btn-whatsapp" onclick="whatsapp('${o.phone}','${o.name}','${o.pickup}','${o.delivery}',${o.amount})">💬 WhatsApp</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    window.setStatus = async function(id, status) {
+      try {
+        await updateDoc(doc(db, "orders", id), { status });
+        toast("Statut mis à jour");
+      } catch (e) {
+        toast("Erreur : " + e.message);
+      }
+    };
+
+    window.shareLocation = function(orderId) {
+      if (!navigator.geolocation) return toast('GPS non disponible');
+      navigator.geolocation.getCurrentPosition(async pos => {
+        await updateDoc(doc(db, "orders", orderId), {
+          driverLocation: { lat: pos.coords.latitude, lng: pos.coords.longitude },
+          driverLocationAt: serverTimestamp()
+        });
+        toast('📍 Position partagée !');
+      }, () => toast('Autorise la localisation'));
+    };
+
+    let mapInstance = null;
+    window.showMap = function(lat, lng) {
+      document.getElementById('map-modal').style.display = 'flex';
+      setTimeout(() => {
+        if (mapInstance) mapInstance.remove();
+        mapInstance = L.map('map').setView([lat, lng], 15);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© OpenStreetMap'
+        }).addTo(mapInstance);
+        L.marker([lat, lng]).addTo(mapInstance).bindPopup('🚚 Votre livreur').openPopup();
+      }, 100);
+    };
+    window.closeMap = function() {
+      document.getElementById('map-modal').style.display = 'none';
+    };
+
+    let toastTimer;
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>
