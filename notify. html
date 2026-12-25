@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html><body><script>
+const params = new URLSearchParams(location.search);
+const msg = params.get('msg') || 'Test';
+fetch('https://ntfy.sh/djorou-express-ali2026', {
+  method: 'POST',
+  body: msg
+});
+</script>Notification envoyée</body></html>
