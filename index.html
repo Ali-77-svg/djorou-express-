@@ -1,1 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0284C7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Djorou Express">
+    <title>Djorou Express — Livraison & Commandes à N'Djamena</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230369A1'/%3E%3Cstop offset='100%25' stop-color='%230EA5E9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 14h15c11.5 0 19 7.2 19 18s-7.5 18-19 18H18V14zm10 9v18h5c6.2 0 10-3.7 10-9s-3.8-9-10-9h-5z' fill='%23ffffff'/%3E%3C/svg%3E">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #dbeafe; -webkit-tap-highlight-color: transparent; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .bg-sky-djorou { background: linear-gradient(135deg, #0369A1 0%, #0284C7 55%, #0EA5E9 100%); }
+        .fade-in { animation: fadeIn 0.2s ease-out forwards; }
+        .slide-up { animation: slideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    </style>
+</head>
+<body class="text-slate-900">
+    <div id="app" class="max-w-md mx-auto min-h-screen bg-[#F8FAFC] shadow-2xl relative overflow-x-hidden pb-28">
+        <header class="bg-sky-djorou text-white px-4 pt-4 pb-4 sticky top-0 z-30 shadow-md">
+            <div class="flex items-center justify-between mb-3.5">
+                <button onclick="switchTab('accueil')" class="flex items-center gap-2.5 text-left">
+                    <div class="w-9 h-9 rounded-xl bg-white text-[#0284C7] font-extrabold text-xl flex items-center justify-center shadow">D</div>
+                    <div class="leading-none">
+                        <span class="text-[21px] font-extrabold tracking-tight block">Djorou Express</span>
+                        <span class="text-[9px] font-semibold uppercase tracking-wider text-sky-100">N'Djamena • +235 66 19 77 66</span>
+                    </div>
+                </button>
+                <div class="flex items-center gap-2">
+                    <button onclick="openSupportModal()" class="text-[11px] font-bold bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-full">WhatsApp</button>
+                    <button onclick="openCartDrawer()" class="p-1.5 hover:bg-white/15 rounded-full relative" title="Panier">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                        <span id="cart-badge" class="hidden absolute -top-0.5 -right-0.5 bg-sky-950 text-white text-[10px] font-bold min-w-[18px] h-[18px] rounded-full flex items-center justify-center px-1">0</span>
+                    </button>
+                </div>
+            </div>
 
+            <div class="flex items-center gap-3">
+                <button onclick="switchTab('admin')" class="w-10 h-10 rounded-full bg-sky-950 border-2 border-white text-white font-extrabold text-sm shrink-0" title="Admin">D</button>
+                <div class="flex-1 relative">
+                    <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="Que voulez-vous manger ?"
+                        class="w-full h-11 rounded-full bg-white text-slate-800 placeholder-slate-400 pl-4 pr-10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-white/60">
+                    <svg class="w-5 h-5 text-slate-
+                      
+
+                          <script>
+        const WA_NUMBER = '23566197766';
+        const DEFAULT_CFG = { base: 500, perKm: 200, min: 1000 };
+        const CATEGORIES = [
+            { id: 'Poulet', bg: '#FCE8DC', img: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=300&q=80' },
+            { id: 'Pizza', bg: '#EDE9FE', img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=300&q=80' },
+            { id: 'Burgers', bg: '#E0F2FE', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80' },
+            { id: 'Chawarma', bg: '#E6F4F1', img: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=300&q=80' },
+            { id: 'Grillades', bg: '#E0F7F4', img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=300&q=80' }
+        ];
+        const RESTAURANTS = [
+            { id: 'azur', name: 'Azur Garden', tags: 'Poulet, pizza', rating: 4.3, time: 25, open: true, img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=400&q=80', menu: [{ name: 'Poulet rôti + frites', price: 6500 }, { name: 'Pizza Margherita', price: 5000 }] },
+            { id: 'hijaz', name: 'Al-Hijaz', tags: 'Poulet, chawarma', rating: 4.5, time: 20, open: true, img: 'https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=400&q=80', menu: [{ name: 'Chawarma poulet', price: 2000 }, { name: 'Assiette chawarma', price: 4500 }] },
+            { id: 'carnivore', name: 'Le Carnivore', tags: 'Grillades, burgers', rating: 4.8, time: 30, open: true, img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80', menu: [{ name: 'Double Burger', price: 4500 }, { name: 'Brochettes bœuf', price: 3500 }] }
+        ];
+        const GROCERIES = [{ name: 'Pack Eau (6x1.5L)', price: 2500 }, { name: 'Riz 5kg', price: 4500 }];
+
+        let state = {
+            address: localStorage.getItem('djorou_address') || '',
+            cfg: JSON.parse(localStorage.getItem('djorou_cfg_sky') || JSON.stringify(DEFAULT_CFG)),
+            cart: JSON.parse(localStorage.getItem('djorou_cart_sky') || '[]'),
+            favs: JSON.parse(localStorage.getItem('djorou_favs_sky') || '["azur"]'),
+            orders: JSON.parse(localStorage.getItem('djorou_orders_sky') || '[]'),
+            filter: 'all', category: null, search: ''
+        };
+
+        const fmt = n => Number(n).toLocaleString('fr-FR') + ' FCFA';
+        function calcFee(km) {
+            const d = Math.max(0, parseFloat(km) || 0);
+            return Math.max(state.cfg.min, Math.ceil((state.cfg.base + d * state.cfg.perKm) / 100) * 100);
+        }
+        function save() {
+            localStorage.setItem('djorou_address', state.address);
+            localStorage.setItem('djorou_cfg_sky', JSON.stringify(state.cfg));
+            localStorage.setItem('djorou_cart_sky', JSON.stringify(state.cart));
+            localStorage.setItem('djorou_favs_sky', JSON.stringify(state.favs));
+            localStorage.setItem('djorou_orders_sky', JSON.stringify(state.orders));
+            const qty = state.cart.reduce((s, i) => s + i.qty, 0);
+            const b = document.getElementById('cart-badge');
+            b.textContent = qty;
+            b.classList.toggle('hidden', qty === 0);
+        }
+        function switchTab(tab) {
+            ['accueil', 'recherche', 'commandes', 'admin'].forEach(t => {
+                document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById('nav-' + t);
+                const lbl = btn.querySelector('.nav-label');
+                if (t === tab) { btn.className = 'nav-btn flex items-center gap-1.5 bg-sky-djorou text-white px-4 py-2.5 rounded-full font-bold text-xs'; lbl.classList.remove('hidden'); }
+                else { btn.className = 'nav-btn px-3.5 py-2.5 rounded-full text-slate-500 text-xs'; lbl.classList.add('hidden'); }
+            });
+            if (tab === 'recherche') renderSearch();
+            if (tab === 'commandes') renderOrders();
+            if (tab === 'admin') syncAdminInputs();
+        }
+        function openModal(id) { document.getElementById('modal-backdrop').classList.remove('hidden'); document.getElementById(id).classList.remove('hidden'); }
+        function closeAllModals() {
+            document.getElementById('modal-backdrop').classList.add('hidden');
+            ['modal-parcel', 'modal-cart', 'modal-address', 'modal-menu', 'modal-reserve', 'modal-grocery', 'modal-support'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        }
+        function renderCategories() {
+            document.getElementById('categories-row').innerHTML = CATEGORIES.map(c => {
+                const active = state.category === c.id;
+                return `<button onclick="selectCategory('${c.id}')" class="flex flex-col items-center shrink-0 w-[78px]">
+                    <div class="w-[74px] h-[74px] rounded-2xl p-1.5 ${active ? 'ring-2 ring-[#0284C7]' : ''}" style="background:${c.bg}">
+                        <img src="${c.img}" onerror="this.src='https://placehold.co/120x120/ffffff/0f172a?text=${c.id}'" alt="${c.id}" class="w-full h-full object-cover rounded-xl">
+                    </div>
+                    <span class="text-xs font-bold mt-1.5 ${active ? 'text-[#0284C7]' : 'text-slate-800'}">${c.id}</span>
+                </button>`;
+            }).join('');
+            document.getElementById('clear-cat-btn').classList.toggle('hidden', !state.category);
+        }
+        function selectCategory(c) { state.category = state.category === c ? null : c; renderCategories(); renderRestaurants(); }
+        function setFilter(f) {
+            state.filter = f;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.className = btn.dataset.filter === f
+                    ? 'filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap bg-sky-djorou text-white shadow-sm'
+                    : 'filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-200/70 text-slate-700';
+            });
+            renderRestaurants();
+        }
+        function handleSearch(v) { state.search = v.toLowerCase().trim(); renderRestaurants(); renderSearch(); }
+        function getFilteredRestaurants() {
+            return RESTAURANTS.filter(r => {
+                if (state.filter === 'open' && !r.open) return false;
+                if (state.filter === 'top' && r.rating < 4.5) return false;
+                if (state.filter === 'fast' && r.time > 30) return false;
+                if (state.category && !r.tags.toLowerCase().includes(state.category.toLowerCase())) return false;
+                if (state.search && !`${r.name} ${r.tags}`.toLowerCase().includes(state.search)) return false;
+                return true;
+            });
+        }
+        function restoCard(r) {
+            const fav = state.favs.includes(r.id);
+            return `<div onclick="openMenu('${r.id}')" class="bg-white rounded-2xl p-2.5 border border-slate-100 shadow-sm flex items-center gap-3 cursor-pointer">
+                <img src="${r.img}" onerror="this.src='https://placehold.co/200x200/e0f2fe/0369a1?text=${encodeURIComponent(r.name)}'" alt="${r.name}" class="w-24 h-24 rounded-xl object-cover shrink-0">
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-start justify-between gap-2">
+                        <h3 class="text-base font-extrabold text-slate-900 truncate">${r.name}</h3>
+                        <button onclick="event.stopPropagation(); toggleFav('${r.id}')" class="text-lg ${fav ? 'text-[#0284C7]' : 'text-slate-300'}">${fav ? '♥' : '♡'}</button>
+                    </div>
+                    <p class="text-xs text-slate-500">${r.tags}</p>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span class="bg-sky-50 text-[#0369A1] text-[11px] font-bold px-2 py-0.5 rounded-full">★ ${String(r.rating).replace('.', ',')}</span>
+                        <span class="text-[11px] text-slate-500 font-semibold">${r.time} min</span>
+                    </div>
+                </div>
+            </div>`;
+        }
+        function renderRestaurants() { document.getElementById('restaurants-list').innerHTML = getFilteredRestaurants().map(restoCard).join(''); }
+        function renderSearch() { document.getElementById('search-results-list').innerHTML = getFilteredRestaurants().map(restoCard).join(''); }
+        function toggleFav(id) {
+            state.favs = state.favs.includes(id) ? state.favs.filter(x => x !== id) : [...state.favs, id];
+            save(); renderRestaurants();
+        }
+        function openMenu(id) {
+            const r = RESTAURANTS.find(x => x.id === id);
+            document.getElementById('menu-img').src = r.img;
+            document.getElementById('menu-resto-name').textContent = r.name;
+            document.getElementById('menu-resto-meta').textContent = `${r.tags} • ★ ${r.rating} • ${r.time} min`;
+            document.getElementById('menu-items-list').innerHTML = r.menu.map(m => `<div class="flex items-center justify-between p-3 rounded-xl bg-sky-50">
+                <div><p class="text-sm font-bold">${m.name}</p><p class="text-xs text-[#0284C7] font-bold">${fmt(m.price)}</p></div>
+                <button onclick="addCart('${m.name.replace(/'/g, "\\'")}', ${m.price})" class="bg-sky-djorou text-white text-xs font-bold px-3 py-1.5 rounded-lg">+ Ajouter</button>
+            </div>`).join('');
+            openModal('modal-menu');
+        }
+        function openGroceryModal() {
+            document.getElementById('grocery-items-list').innerHTML = GROCERIES.map(g => `<div class="flex items-center justify-between p-3 rounded-xl bg-sky-50">
+                <div><p class="text-sm font-bold">${g.name}</p><p class="text-xs text-[#0284C7] font-bold">${fmt(g.price)}</p></div>
+                <button onclick="addCart('${g.name.replace(/'/g, "\\'")}', ${g.price})" class="bg-sky-djorou text-white text-xs font-bold px-3 py-1.5 rounded-lg">+ Ajouter</button>
+            </div>`).join('');
+            openModal('modal-grocery');
+        }
+        function addCart(name, price) {
+            const item = state.cart.find(x => x.name === name);
+            if (item) item.qty++; else state.cart.push({ name, price, qty: 1 });
+            save(); closeAllModals(); openCartDrawer();
+        }
+        function openCartDrawer() { renderCart(); openModal('modal-cart'); }
+        function renderCart() {
+            const sub = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const km = parseFloat(document.getElementById('cart-km').value) || 0;
+            const fee = state.cart.length ? calcFee(km) : 0;
+            document.getElementById('cart-items-container').innerHTML = state.cart.length
+                ? state.cart.map(i => `<div class="flex justify-between text-xs font-bold bg-sky-50 p-2.5 rounded-xl"><span>${i.qty}× ${i.name}</span><span>${fmt(i.price * i.qty)}</span></div>`).join('')
+                : '<p class="text-xs text-slate-400">Panier vide.</p>';
+            document.getElementById('cart-summary').textContent = `Sous-total : ${fmt(sub)} • Livraison (${km} km) : ${fmt(fee)} • Total : ${fmt(sub + fee)}`;
+        }
+        function checkoutCart() {
+            if (!state.cart.length) return;
+            const sub = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const km = parseFloat(document.getElementById('cart-km').value) || 0;
+            const fee = calcFee(km);
+            const summary = state.cart.map(i => `${i.qty}× ${i.name}`).join(', ');
+            state.orders.unshift({ id: 'DE-' + Date.now().toString().slice(-4), summary, total: sub + fee, status: 'En attente' });
+            save();
+            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Commande Djorou Express: ${summary} | ${km} km (${fmt(fee)}) | Total: ${fmt(sub + fee)}`)}`, '_blank');
+            state.cart = []; save(); closeAllModals();
+        }
+        function openParcelModal() { updateParcelFeePreview(); openModal('modal-parcel'); }
+        function updateParcelFeePreview() {
+            const km = parseFloat(document.getElementById('parcel-km').value) || 0;
+            document.getElementById('parcel-fee-preview').textContent = `Livraison estimée (${km} km) : ${fmt(calcFee(km))} (${state.cfg.base} + ${state.cfg.perKm}/km, min ${fmt(state.cfg.min)})`;
+        }
+        function estimateGPSDistance() {
+            if (!navigator.geolocation) return;
+            navigator.geolocation.getCurrentPosition(() => { document.getElementById('parcel-km').value = '4.5'; updateParcelFeePreview(); });
+        }
+        function submitParcel(e) {
+            e.preventDefault();
+            const km = parseFloat(document.getElementById('parcel-km').value) || 0;
+            const fee = calcFee(km);
+            const summary = `Colis ${document.getElementById('parcel-pickup').value} → ${document.getElementById('parcel-delivery').value} (${km} km)`;
+            state.orders.unshift({ id: 'DE-' + Date.now().toString().slice(-4), summary, total: fee, status: 'En attente' });
+            save();
+            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Colis Djorou Express: ${document.getElementById('parcel-name').value} (${document.getElementById('parcel-phone').value}) | ${summary} | Tarif: ${fmt(fee)}`)}`, '_blank');
+            closeAllModals();
+        }
+        function submitSimpleWA(type, text) { window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(type + ': ' + text)}`, '_blank'); closeAllModals(); }
+        function saveCustomAddress() { state.address = document.getElementById('custom-address-input').value.trim(); document.getElementById('current-address-display').textContent = state.address || 'Ajouter une adresse'; save(); closeAllModals(); }
+        function renderOrders() {
+            document.getElementById('orders-history-list').innerHTML = state.orders.length
+                ? state.orders.map(o => `<div class="bg-white rounded-2xl p-3.5 border border-slate-100 text-xs space-y-1"><div class="flex justify-between font-extrabold"><span>#${o.id}</span><span class="text-[#0284C7]">${fmt(o.total)}</span></div><p class="text-slate-600">${o.summary}</p></div>`).join('')
+                : '<p class="text-xs text-slate-400">Aucune commande enregistrée.</p>';
+        }
+        function unlockAdmin() { if (document.getElementById('adminPinInput').value.trim() === '1234') { document.getElementById('admin-lock-screen').classList.add('hidden'); document.getElementById('admin-dashboard').classList.remove('hidden'); syncAdminInputs(); } }
+        function lockAdmin() { document.getElementById('admin-dashboard').classList.add('hidden'); document.getElementById('admin-lock-screen').classList.remove('hidden'); }
+        function syncAdminInputs() { document.getElementById('cfg-base').value = state.cfg.base; document.getElementById('cfg-km').value = state.cfg.perKm; document.getElementById('cfg-min').value = state.cfg.min; renderOrders(); }
+        function savePricingConfig() {
+            state.cfg = { base: parseInt(document.getElementById('cfg-base').value, 10) || 500, perKm: parseInt(document.getElementById('cfg-km').value, 10) || 200, min: parseInt(document.getElementById('cfg-min').value, 10) || 1000 };
+            save(); updateParcelFeePreview();
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            if (state.address) document.getElementById('current-address-display').textContent = state.address;
+            renderCategories(); renderRestaurants(); save();
+        });
+    </script>
+</body>
+</html>
