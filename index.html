@@ -58,4 +58,201 @@
         <button type="button" data-filter="top" onclick="setFilter('top')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700">Mieux notés</button>
         <button type="button" data-filter="fast" onclick="setFilter('fast')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700">30 min max</button>
       </div>
-      <div id="restaurants-list"
+      <div id="restaurants-list" class="mt-3 space-y-2.5"></div>
+    </section>
+  </main>
+
+  <!-- Barre du bas -->
+  <nav class="fixed bottom-3 inset-x-4 z-30 bg-white border border-slate-200 rounded-2xl shadow-lg px-3 py-2 flex justify-around text-xs font-bold">
+    <button type="button" onclick="closeAllModals(); showToast('Accueil')" class="px-3 py-1.5 rounded-xl bg-[#CC3800] text-white">Accueil</button>
+    <button type="button" onclick="document.getElementById('search-input').focus()" class="px-3 py-1.5 rounded-xl text-slate-700">Recherche</button>
+    <button type="button" onclick="openCartModal()" class="px-3 py-1.5 rounded-xl text-slate-700">Commandes</button>
+    <button type="button" onclick="openAdminModal()" class="px-3 py-1.5 rounded-xl text-slate-700">Compte</button>
+  </nav>
+
+  <!-- Modale Panier -->
+  <div id="modal-cart" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end">
+    <div class="w-full bg-white rounded-t-3xl p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">Votre panier</h3>
+        <button type="button" onclick="closeAllModals()" class="text-sm font-bold text-slate-500">Fermer</button>
+      </div>
+      <div id="cart-items" class="text-sm text-slate-600">Panier vide.</div>
+      <select id="cart-payment" class="w-full px-3 py-2 rounded-xl border text-sm">
+        <option value="Espèces à la livraison">Espèces à la livraison</option>
+        <option value="Airtel Money">Airtel Money</option>
+        <option value="Moov Money">Moov Money</option>
+      </select>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="checkoutCart(false)" class="py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold">Commander</button>
+        <button type="button" onclick="checkoutCart(true)" class="py-2.5 rounded-xl bg-[#CC3800] text-white text-sm font-bold">Commander & Envoyer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Support -->
+  <div id="modal-support" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end">
+    <div class="w-full bg-white rounded-t-3xl p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-[#CC3800]">Support Djorou Express</h3>
+        <button type="button" onclick="closeAllModals()" class="text-sm font-bold text-slate-500">Fermer</button>
+      </div>
+      <p class="text-sm text-slate-600">Notre équipe à N'Djamena est disponible au +235 66 19 77 66.</p>
+      <a href="https://wa.me/23566197766?text=Bonjour%20Djorou%20Express" target="_blank" rel="noopener"
+        class="block w-full text-center py-2.5 rounded-xl bg-[#25D366] text-white font-bold text-sm">
+        Contacter sur WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- Modale Admin -->
+  <div id="modal-admin" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end">
+    <div class="w-full bg-white rounded-t-3xl p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-[#CC3800]">Espace Admin</h3>
+        <button type="button" onclick="closeAllModals()" class="text-sm font-bold text-slate-500">Fermer</button>
+      </div>
+      <p class="text-sm text-slate-600">Mode gestion actif pour Djorou Express (N'Djamena).</p>
+      <button type="button" onclick="closeAllModals(); showToast('Déconnexion admin')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold">
+        Fermer la session
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-full shadow">
+    Notification
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "23566197766";
+    const ADMIN_PIN = "1234";
+
+    const RESTAURANTS = [
+      { id: 1, name: "Le Sahel Grill", zone: "Sabangali", open: true, rating: 4.8, eta: 25 },
+      { id: 2, name: "Saveurs du Chari", zone: "Moursal", open: true, rating: 4.6, eta: 30 },
+      { id: 3, name: "Express Ndjam", zone: "Diguel", open: false, rating: 4.4, eta: 40 }
+    ];
+
+    let currentFilter = "all";
+    let cart = [];
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll('[id^="modal-"]').forEach(m => m.classList.add("hidden"));
+    }
+
+    function openCartModal() {
+      closeAllModals();
+      const box = document.getElementById("cart-items");
+      if (box) {
+        box.innerHTML = cart.length
+          ? cart.map(item => `<div class="py-1 border-b">${item}</div>`).join("")
+          : "Panier vide.";
+      }
+      document.getElementById("modal-cart").classList.remove("hidden");
+    }
+
+    function openSupportModal() {
+      closeAllModals();
+      document.getElementById("modal-support").classList.remove("hidden");
+    }
+
+    function openAddressModal() {
+      const label = document.getElementById("address-label");
+      const addr = prompt("Entrez votre quartier à N'Djamena :", label ? label.textContent : "");
+      if (addr && addr.trim()) {
+        if (label) label.textContent = addr.trim();
+        showToast("Adresse mise à jour");
+      }
+    }
+
+    function openAdminModal() {
+      const pin = prompt("Code PIN administrateur :");
+      if (pin === ADMIN_PIN) {
+        closeAllModals();
+        document.getElementById("modal-admin").classList.remove("hidden");
+        showToast("Accès admin activé");
+      } else if (pin !== null) {
+        showToast("PIN incorrect");
+      }
+    }
+
+    function selectCategory(cat) {
+      showToast("Catégorie : " + cat);
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = "filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold " +
+          (active ? "bg-[#CC3800] text-white" : "bg-slate-200 text-slate-700");
+      });
+      renderRestaurants();
+    }
+
+    function addToCart(name) {
+      cart.push(name);
+      const count = document.getElementById("cart-count");
+      if (count) count.textContent = String(cart.length);
+      showToast(name + " ajouté au panier");
+    }
+
+    function checkoutCart(sendWhatsapp) {
+      const method = document.getElementById("cart-payment").value;
+      const addr = document.getElementById("address-label").textContent;
+      const summary = `Commande Djorou Express (${method}) - Adresse: ${addr} - Articles: ${cart.join(", ") || "Standard"}`;
+      if (sendWhatsapp) {
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`, "_blank", "noopener");
+      } else {
+        showToast("Commande enregistrée");
+      }
+      cart = [];
+      const count = document.getElementById("cart-count");
+      if (count) count.textContent = "0";
+      closeAllModals();
+    }
+
+    function renderRestaurants() {
+      const container = document.getElementById("restaurants-list");
+      if (!container) return;
+      const input = document.getElementById("search-input");
+      const q = (input ? input.value : "").toLowerCase().trim();
+      const list = RESTAURANTS.filter(r => {
+        if (currentFilter === "open" && !r.open) return false;
+        if (currentFilter === "top" && r.rating < 4.7) return false;
+        if (currentFilter === "fast" && r.eta > 30) return false;
+        if (q && !r.name.toLowerCase().includes(q) && !r.zone.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      container.innerHTML = list.length ? list.map(r => `
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-100 flex items-center justify-between shadow-sm">
+          <div>
+            <div class="font-bold text-sm">${r.name}</div>
+            <div class="text-xs text-slate-500">${r.zone} · ★ ${r.rating} · ${r.eta} min · ${r.open ? "Ouvert" : "Fermé"}</div>
+          </div>
+          <button type="button" onclick="addToCart('${r.name}')" class="px-3 py-1.5 rounded-xl bg-[#CC3800] text-white text-xs font-bold">Ajouter</button>
+        </div>
+      `).join("") : '<div class="text-sm text-slate-500">Aucun résultat.</div>';
+    }
+
+    renderRestaurants();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(err => console.warn("SW:", err));
+      });
+    }
+  </script>
+</body>
+</html>
