@@ -24,12 +24,12 @@
   <header class="sticky top-0 z-30 bg-[#CC3800] text-white">
     <div class="px-4 pt-3.5 pb-2.5 flex items-center justify-between">
       <h1 class="text-xl font-extrabold tracking-tight">Djorou Express</h1>
-      <div class="flex items-center gap-3.5 text-xs font-bold">
-        <button type="button" onclick="openSupportModal()" class="flex items-center gap-1" aria-label="Langue et support">
+      <div class="flex items-center gap-3 text-xs font-bold">
+        <button type="button" onclick="toggleLang()" class="flex items-center gap-1" aria-label="Langue">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
           </svg>
-          <span>FR</span>
+          <span id="lang-label">FR</span>
         </button>
         <button type="button" onclick="openSupportModal()" class="p-0.5" aria-label="Support">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -42,7 +42,7 @@
           </svg>
           <span id="cart-count" class="ml-1 px-1.5 py-0.5 rounded-full bg-white text-[#CC3800] text-[10px] font-extrabold leading-none">0</span>
         </button>
-        <button type="button" onclick="openAdminModal()" class="relative p-0.5" aria-label="Notifications et Admin">
+        <button type="button" onclick="openAdminModal()" class="relative p-0.5" aria-label="Admin">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
           </svg>
@@ -51,7 +51,7 @@
       </div>
     </div>
 
-    <!-- Cercle D + Barre de recherche -->
+    <!-- Cercle D + Recherche -->
     <div class="px-4 pb-3.5 flex items-center gap-2.5">
       <button type="button" onclick="setTab('home')" class="w-10 h-10 rounded-full bg-[#1b2a4a] text-white font-extrabold text-base flex items-center justify-center shrink-0 shadow">
         D
@@ -66,7 +66,7 @@
     </div>
   </header>
 
-  <!-- Bandeau adresse séparé -->
+  <!-- Bandeau adresse -->
   <button type="button" onclick="openAddressModal()" class="w-full bg-white text-slate-900 px-4 py-3 flex items-center justify-between text-sm border-b border-slate-100">
     <span class="flex items-center gap-2.5 truncate">
       <span class="w-5 h-5 rounded-full border-2 border-[#CC3800] flex items-center justify-center shrink-0">
@@ -79,9 +79,9 @@
   </button>
 
   <main class="px-4 py-4 space-y-5">
-    <!-- 3 grandes cartes photo -->
+    <!-- 3 cartes services -->
     <section class="grid grid-cols-3 gap-2.5">
-      <button type="button" onclick="selectCategory('Réserver')" class="group relative h-40 rounded-2xl overflow-hidden text-left shadow-sm bg-slate-900">
+      <button type="button" onclick="openServiceModal('Réserver')" class="group relative h-40 rounded-2xl overflow-hidden text-left shadow-sm bg-slate-900">
         <img alt="Réserver une table" class="w-full h-full object-cover group-active:scale-95 transition"
           src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=75"
           onerror="this.style.display='none'">
@@ -93,7 +93,7 @@
         </div>
       </button>
 
-      <button type="button" onclick="selectCategory('Courses')" class="group relative h-40 rounded-2xl overflow-hidden text-left shadow-sm bg-emerald-950">
+      <button type="button" onclick="openServiceModal('Courses')" class="group relative h-40 rounded-2xl overflow-hidden text-left shadow-sm bg-emerald-950">
         <img alt="Courses épicerie livrée" class="w-full h-full object-cover group-active:scale-95 transition"
           src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=75"
           onerror="this.style.display='none'">
@@ -105,7 +105,7 @@
         </div>
       </button>
 
-      <button type="button" onclick="selectCategory('Colis')" class="group relative h-40 rounded-2xl overflow-hidden text-left shadow-sm bg-amber-950">
+      <button type="button" onclick="openServiceModal('Colis')" class="group relative h-40 rounded-2xl overflow-hidden text-left shadow-sm bg-amber-950">
         <img alt="Colis envoyer en ville" class="w-full h-full object-cover group-active:scale-95 transition"
           src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=500&q=75"
           onerror="this.style.display='none'">
@@ -118,7 +118,7 @@
       </button>
     </section>
 
-    <!-- Section Envie de quoi ? -->
+    <!-- Envie de quoi ? -->
     <section class="space-y-2.5">
       <h2 class="text-xl font-extrabold text-slate-900">Envie de quoi ?</h2>
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -142,19 +142,25 @@
     </section>
   </main>
 
-  <!-- Barre inférieure flottante -->
-  <nav class="fixed bottom-3 inset-x-4 z-30 bg-white border border-slate-200/90 rounded-full shadow-xl px-2 py-1.5 flex items-center justify-between text-xs font-bold">
-    <button type="button" data-nav="home" onclick="setTab('home')" class="nav-btn flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#CC3800] text-white">
+  <!-- Barre inférieure flottante (alignée proprement) -->
+  <nav class="fixed bottom-3 inset-x-4 z-30 bg-white border border-slate-200/90 rounded-full shadow-xl px-2 py-1.5 grid grid-cols-4 gap-1 text-xs font-bold">
+    <button type="button" data-nav="home" onclick="setTab('home')" class="nav-btn flex items-center justify-center gap-1.5 py-2 rounded-full bg-[#CC3800] text-white">
       <span>⌂</span><span>Accueil</span>
     </button>
-    <button type="button" data-nav="search" onclick="setTab('search')" class="nav-btn flex items-center gap-1.5 px-4 py-2 rounded-full text-slate-600">
-      <span>⌕</span>
+    <button type="button" data-nav="search" onclick="setTab('search')" class="nav-btn flex items-center justify-center py-2 rounded-full text-slate-600" aria-label="Recherche">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
     </button>
-    <button type="button" data-nav="orders" onclick="setTab('orders')" class="nav-btn flex items-center gap-1.5 px-4 py-2 rounded-full text-slate-600">
-      <span>☰</span>
+    <button type="button" data-nav="orders" onclick="setTab('orders')" class="nav-btn flex items-center justify-center py-2 rounded-full text-slate-600" aria-label="Commandes">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h10"/>
+      </svg>
     </button>
-    <button type="button" data-nav="account" onclick="setTab('account')" class="nav-btn flex items-center gap-1.5 px-4 py-2 rounded-full text-slate-600">
-      <span>☺</span>
+    <button type="button" data-nav="account" onclick="setTab('account')" class="nav-btn flex items-center justify-center py-2 rounded-full text-slate-600" aria-label="Compte">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/>
+      </svg>
     </button>
   </nav>
 
@@ -165,7 +171,11 @@
         <h3 class="text-lg font-extrabold">Votre panier</h3>
         <button type="button" onclick="closeAllModals()" class="text-sm font-bold text-slate-500">Fermer</button>
       </div>
-      <div id="cart-items" class="text-sm text-slate-600 max-h-48 overflow-y-auto">Panier vide.</div>
+      <div id="cart-items" class="text-sm text-slate-600 max-h-48 overflow-y-auto space-y-1.5">Panier vide.</div>
+      <div class="flex items-center justify-between text-sm font-extrabold pt-1">
+        <span>Total estimé</span>
+        <span id="cart-total">0 FCFA</span>
+      </div>
       <select id="cart-payment" class="w-full px-3 py-2.5 rounded-xl border text-sm bg-white">
         <option value="Espèces à la livraison">Espèces à la livraison</option>
         <option value="Airtel Money">Airtel Money</option>
@@ -173,8 +183,23 @@
       </select>
       <div class="grid grid-cols-2 gap-2">
         <button type="button" onclick="checkoutCart(false)" class="py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold">Commander</button>
-        <button type="button" onclick="checkoutCart(true)" class="py-2.5 rounded-xl bg-[#CC3800] text-white text-sm font-bold">Commander & Envoyer</button>
+        <button type="button" onclick="checkoutCart(true)" class="py-2.5 rounded-xl bg-[#CC3800] text-white text-sm font-bold">Commander & WhatsApp</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Modale Service (Réserver / Courses / Colis) -->
+  <div id="modal-service" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end">
+    <div class="w-full bg-white rounded-t-3xl p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="service-title" class="text-lg font-extrabold text-[#CC3800]">Service</h3>
+        <button type="button" onclick="closeAllModals()" class="text-sm font-bold text-slate-500">Fermer</button>
+      </div>
+      <input id="service-details" type="text" placeholder="Détails (ex. 4 personnes, panier marché, pli urgent)"
+        class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none">
+      <button type="button" onclick="submitService()" class="w-full py-2.5 rounded-xl bg-[#CC3800] text-white text-sm font-bold">
+        Envoyer la demande sur WhatsApp
+      </button>
     </div>
   </div>
 
@@ -197,13 +222,16 @@
   <div id="modal-admin" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end">
     <div class="w-full bg-white rounded-t-3xl p-5 space-y-3">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold text-[#CC3800]">Espace Admin</h3>
+        <h3 class="text-lg font-extrabold text-[#CC3800]">Espace Admin & Commandes</h3>
         <button type="button" onclick="closeAllModals()" class="text-sm font-bold text-slate-500">Fermer</button>
       </div>
-      <p class="text-sm text-slate-600">Mode gestion actif pour Djorou Express (N'Djamena).</p>
-      <button type="button" onclick="closeAllModals(); showToast('Déconnexion admin')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold">
-        Fermer la session
-      </button>
+      <div id="orders-history" class="text-xs text-slate-600 max-h-44 overflow-y-auto space-y-1.5 border rounded-xl p-3 bg-slate-50">
+        Aucune commande enregistrée.
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="clearOrders()" class="py-2.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">Vider l'historique</button>
+        <button type="button" onclick="closeAllModals(); showToast('Déconnexion admin')" class="py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Fermer la session</button>
+      </div>
     </div>
   </div>
 
@@ -217,13 +245,28 @@
     const ADMIN_PIN = "1234";
 
     const RESTAURANTS = [
-      { id: 1, name: "Le Sahel Grill", zone: "Sabangali", open: true, rating: 4.8, eta: 25 },
-      { id: 2, name: "Saveurs du Chari", zone: "Moursal", open: true, rating: 4.6, eta: 30 },
-      { id: 3, name: "Express Ndjam", zone: "Diguel", open: false, rating: 4.4, eta: 40 }
+      { id: 1, name: "Le Sahel Grill", zone: "Sabangali", open: true, rating: 4.8, eta: 25, price: 4500 },
+      { id: 2, name: "Saveurs du Chari", zone: "Moursal", open: true, rating: 4.6, eta: 30, price: 3500 },
+      { id: 3, name: "Express Ndjam", zone: "Diguel", open: false, rating: 4.4, eta: 40, price: 3000 }
     ];
 
     let currentFilter = "all";
-    let cart = [];
+    let currentService = "Réserver";
+    let lang = "FR";
+    let cart = JSON.parse(localStorage.getItem("djorou_cart") || "[]");
+    let orders = JSON.parse(localStorage.getItem("djorou_orders") || "[]");
+
+    function saveState() {
+      localStorage.setItem("djorou_cart", JSON.stringify(cart));
+      localStorage.setItem("djorou_orders", JSON.stringify(orders));
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const el = document.getElementById("cart-count");
+      if (el) el.textContent = String(totalQty);
+    }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -234,6 +277,12 @@
       window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
     }
 
+    function toggleLang() {
+      lang = lang === "FR" ? "EN" : "FR";
+      document.getElementById("lang-label").textContent = lang;
+      showToast(lang === "FR" ? "Langue : Français" : "Language: English");
+    }
+
     function closeAllModals() {
       document.querySelectorAll('[id^="modal-"]').forEach(m => m.classList.add("hidden"));
     }
@@ -242,23 +291,57 @@
       closeAllModals();
       document.querySelectorAll(".nav-btn").forEach(btn => {
         const active = btn.dataset.nav === tab;
-        btn.className = "nav-btn flex items-center gap-1.5 rounded-full text-xs font-bold " +
-          (active ? "px-4 py-2 bg-[#CC3800] text-white" : "px-4 py-2 text-slate-600");
+        btn.className = "nav-btn flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-bold " +
+          (active ? "bg-[#CC3800] text-white" : "text-slate-600");
       });
       if (tab === "search") document.getElementById("search-input")?.focus();
       if (tab === "orders") openCartModal();
       if (tab === "account") openAdminModal();
     }
 
+    function openServiceModal(service) {
+      currentService = service;
+      closeAllModals();
+      document.getElementById("service-title").textContent = service + " — Djorou Express";
+      document.getElementById("service-details").value = "";
+      document.getElementById("modal-service").classList.remove("hidden");
+    }
+
+    function submitService() {
+      const details = document.getElementById("service-details").value.trim() || "Demande standard";
+      const addr = document.getElementById("address-label").textContent;
+      const msg = `Djorou Express — ${currentService}\nAdresse: ${addr}\nDétails: ${details}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      closeAllModals();
+    }
+
     function openCartModal() {
       closeAllModals();
       const box = document.getElementById("cart-items");
-      if (box) {
-        box.innerHTML = cart.length
-          ? cart.map((item, idx) => `<div class="py-1.5 border-b flex justify-between"><span>${idx + 1}. ${item}</span></div>`).join("")
-          : "Panier vide.";
+      const totalEl = document.getElementById("cart-total");
+      if (!cart.length) {
+        box.textContent = "Panier vide.";
+        totalEl.textContent = "0 FCFA";
+      } else {
+        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        box.innerHTML = cart.map((item, idx) => `
+          <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
+            <span>${item.qty} × ${item.name}</span>
+            <div class="flex items-center gap-2">
+              <span class="font-bold">${(item.price * item.qty).toLocaleString()} FCFA</span>
+              <button type="button" onclick="removeCartItem(${idx})" class="text-xs text-red-600 font-bold">✕</button>
+            </div>
+          </div>
+        `).join("");
+        totalEl.textContent = `${total.toLocaleString()} FCFA`;
       }
       document.getElementById("modal-cart").classList.remove("hidden");
+    }
+
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      saveState();
+      openCartModal();
     }
 
     function openSupportModal() {
@@ -270,24 +353,40 @@
       const label = document.getElementById("address-label");
       const addr = prompt("Entrez votre quartier à N'Djamena :", label ? label.textContent : "");
       if (addr && addr.trim()) {
-        if (label) label.textContent = addr.trim();
+        localStorage.setItem("djorou_address", addr.trim());
+        label.textContent = addr.trim();
         showToast("Adresse mise à jour");
       }
+    }
+
+    function renderOrdersHistory() {
+      const box = document.getElementById("orders-history");
+      if (!orders.length) {
+        box.textContent = "Aucune commande enregistrée.";
+        return;
+      }
+      box.innerHTML = orders.slice().reverse().map(o =>
+        `<div class="py-1 border-b border-slate-200"><strong>${o.date}</strong> · ${o.payment} · ${o.total.toLocaleString()} FCFA (${o.address})</div>`
+      ).join("");
+    }
+
+    function clearOrders() {
+      orders = [];
+      saveState();
+      renderOrdersHistory();
+      showToast("Historique vidé");
     }
 
     function openAdminModal() {
       const pin = prompt("Code PIN administrateur :");
       if (pin === ADMIN_PIN) {
         closeAllModals();
+        renderOrdersHistory();
         document.getElementById("modal-admin").classList.remove("hidden");
         showToast("Accès admin activé");
       } else if (pin !== null) {
         showToast("PIN incorrect");
       }
-    }
-
-    function selectCategory(cat) {
-      showToast("Catégorie : " + cat);
     }
 
     function quickSearch(term) {
@@ -306,33 +405,48 @@
       renderRestaurants();
     }
 
-    function addToCart(name) {
-      cart.push(name);
-      const count = document.getElementById("cart-count");
-      if (count) count.textContent = String(cart.length);
-      showToast(name + " ajouté au panier");
+    function addToCart(id) {
+      const resto = RESTAURANTS.find(r => r.id === id);
+      if (!resto) return;
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: resto.id, name: resto.name, price: resto.price, qty: 1 });
+      saveState();
+      showToast(`${resto.name} ajouté au panier`);
     }
 
     function checkoutCart(sendWhatsapp) {
-      const method = document.getElementById("cart-payment").value;
-      const addr = document.getElementById("address-label").textContent;
-      const summary = `Commande Djorou Express (${method}) - Adresse: ${addr} - Articles: ${cart.join(", ") || "Standard"}`;
+      if (!cart.length) {
+        showToast("Votre panier est vide");
+        return;
+      }
+      const payment = document.getElementById("cart-payment").value;
+      const address = document.getElementById("address-label").textContent;
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const summary = cart.map(i => `${i.qty}x ${i.name}`).join(", ");
+
+      orders.push({
+        date: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }),
+        payment,
+        address,
+        total
+      });
+      cart = [];
+      saveState();
+      closeAllModals();
+
       if (sendWhatsapp) {
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`, "_blank", "noopener");
+        const msg = `Commande Djorou Express (${payment}) - ${address} - ${summary} - Total: ${total.toLocaleString()} FCFA`;
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
       } else {
         showToast("Commande enregistrée");
       }
-      cart = [];
-      const count = document.getElementById("cart-count");
-      if (count) count.textContent = "0";
-      closeAllModals();
     }
 
     function renderRestaurants() {
       const container = document.getElementById("restaurants-list");
       if (!container) return;
-      const input = document.getElementById("search-input");
-      const q = (input ? input.value : "").toLowerCase().trim();
+      const q = (document.getElementById("search-input")?.value || "").toLowerCase().trim();
       const list = RESTAURANTS.filter(r => {
         if (currentFilter === "open" && !r.open) return false;
         if (currentFilter === "top" && r.rating < 4.7) return false;
@@ -345,13 +459,16 @@
         <div class="bg-white rounded-2xl px-4 py-3.5 border border-slate-100 flex items-center justify-between shadow-sm">
           <div>
             <div class="font-bold text-sm text-slate-900">${r.name}</div>
-            <div class="text-xs text-slate-500 mt-0.5">${r.zone} · ★ ${r.rating} · ${r.eta} min · ${r.open ? "Ouvert" : "Fermé"}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${r.zone} · ★ ${r.rating} · ${r.eta} min · ${r.open ? "Ouvert" : "Fermé"} · ${r.price.toLocaleString()} FCFA</div>
           </div>
-          <button type="button" onclick="addToCart('${r.name}')" class="px-4 py-2 rounded-full bg-[#CC3800] text-white text-xs font-bold shrink-0">Ajouter</button>
+          <button type="button" onclick="addToCart(${r.id})" class="px-4 py-2 rounded-full bg-[#CC3800] text-white text-xs font-bold shrink-0">Ajouter</button>
         </div>
       `).join("") : '<div class="text-sm text-slate-500">Aucun résultat.</div>';
     }
 
+    const savedAddr = localStorage.getItem("djorou_address");
+    if (savedAddr) document.getElementById("address-label").textContent = savedAddr;
+    updateCartBadge();
     renderRestaurants();
 
     if ("serviceWorker" in navigator) {
