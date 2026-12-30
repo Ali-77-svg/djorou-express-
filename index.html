@@ -293,4 +293,64 @@
       document.querySelectorAll(".filter-btn").forEach(btn => {
         const active = btn.dataset.filter === filter;
         btn.className = "filter-btn px-4 py-1.5 rounded-full text-xs font-bold shrink-0 " +
-          (active ? "bg-[#CC3800] text-white" : "bg-slate
+          (active ? "bg-[#CC3800] text-white" : "bg-slate-200/80 text-slate-700");
+      });
+      renderRestaurants();
+    }
+
+    function addToCart(name) {
+      cart.push(name);
+      const count = document.getElementById("cart-count");
+      if (count) count.textContent = String(cart.length);
+      showToast(name + " ajouté au panier");
+    }
+
+    function checkoutCart(sendWhatsapp) {
+      const method = document.getElementById("cart-payment").value;
+      const addr = document.getElementById("address-label").textContent;
+      const summary = `Commande Djorou Express (${method}) - Adresse: ${addr} - Articles: ${cart.join(", ") || "Standard"}`;
+      if (sendWhatsapp) {
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`, "_blank", "noopener");
+      } else {
+        showToast("Commande enregistrée");
+      }
+      cart = [];
+      const count = document.getElementById("cart-count");
+      if (count) count.textContent = "0";
+      closeAllModals();
+    }
+
+    function renderRestaurants() {
+      const container = document.getElementById("restaurants-list");
+      if (!container) return;
+      const input = document.getElementById("search-input");
+      const q = (input ? input.value : "").toLowerCase().trim();
+      const list = RESTAURANTS.filter(r => {
+        if (currentFilter === "open" && !r.open) return false;
+        if (currentFilter === "top" && r.rating < 4.7) return false;
+        if (currentFilter === "fast" && r.eta > 30) return false;
+        if (q && !r.name.toLowerCase().includes(q) && !r.zone.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      container.innerHTML = list.length ? list.map(r => `
+        <div class="bg-white rounded-2xl px-4 py-3.5 border border-slate-100 flex items-center justify-between shadow-sm">
+          <div>
+            <div class="font-bold text-sm text-slate-900">${r.name}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${r.zone} · ★ ${r.rating} · ${r.eta} min · ${r.open ? "Ouvert" : "Fermé"}</div>
+          </div>
+          <button type="button" onclick="addToCart('${r.name}')" class="px-4 py-2 rounded-full bg-[#CC3800] text-white text-xs font-bold shrink-0">Ajouter</button>
+        </div>
+      `).join("") : '<div class="text-sm text-slate-500">Aucun résultat.</div>';
+    }
+
+    renderRestaurants();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(err => console.warn("SW:", err));
+      });
+    }
+  </script>
+</body>
+</html>
