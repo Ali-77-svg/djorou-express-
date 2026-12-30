@@ -19,132 +19,239 @@
   </style>
 </head>
 <body class="pb-28 bg-white">
-  <header class="sticky top-0 z-30 bg-[#CC3800] text-white w-full">
-    <div class="px-4 pt-3.5 pb-2 flex items-center justify-between gap-2">
-      <h1 class="text-xl font-extrabold tracking-tight truncate">Djorou Express</h1>
-      <div class="flex items-center gap-3 text-xs font-bold shrink-0">
-        <button type="button" onclick="toggleLang()" class="flex items-center gap-1" aria-label="Langue">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-          </svg>
-          <span id="lang-label">FR</span>
-        </button>
-        <button type="button" onclick="openSupportModal()" class="p-0.5" aria-label="Support">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 14a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2v1zM3 14a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2v1z"/>
-          </svg>
-        </button>
-        <button type="button" onclick="openCartModal()" class="relative p-0.5 flex items-center" aria-label="Panier">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
-          </svg>
-          <span id="cart-count" class="ml-1 px-1.5 py-0.5 rounded-full bg-white text-[#CC3800] text-[10px] font-extrabold leading-none">0</span>
-        </button>
-        <button type="button" onclick="openAdminModal()" class="relative p-0.5" aria-label="Admin">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-          </svg>
-          <span class="absolute top-0 right-0 w-2 h-2 rounded-full bg-amber-300"></span>
-        </button>
+  <!-- ================= VUE ACCUEIL ================= -->
+  <div id="view-home">
+    <header class="sticky top-0 z-30 bg-[#CC3800] text-white w-full">
+      <div class="px-4 pt-3.5 pb-2 flex items-center justify-between gap-2">
+        <h1 class="text-xl font-extrabold tracking-tight truncate">Djorou Express</h1>
+        <div class="flex items-center gap-3 text-xs font-bold shrink-0">
+          <button type="button" onclick="cycleLang()" class="flex items-center gap-1" aria-label="Langue">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span id="lang-label">FR</span>
+          </button>
+          <button type="button" onclick="openSupportModal()" class="p-0.5" aria-label="Support">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 14a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2v1zM3 14a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2v1z"/>
+            </svg>
+          </button>
+          <button type="button" onclick="openCartModal()" class="relative p-0.5 flex items-center" aria-label="Panier">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span id="cart-count" class="ml-1 px-1.5 py-0.5 rounded-full bg-white text-[#CC3800] text-[10px] font-extrabold leading-none">0</span>
+          </button>
+          <button type="button" onclick="openAdminModal()" class="relative p-0.5" aria-label="Admin">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="absolute top-0 right-0 w-2 h-2 rounded-full bg-amber-300"></span>
+          </button>
+        </div>
       </div>
-    </div>
 
-    <div class="px-4 pb-3.5 flex items-center gap-2.5 min-w-0">
-      <button type="button" onclick="setTab('home')" class="w-10 h-10 rounded-full bg-[#1b2a4a] text-white font-extrabold text-base flex items-center justify-center shrink-0 shadow">
-        D
-      </button>
-      <div class="flex-1 min-w-0 flex items-center bg-white text-slate-900 rounded-full px-4 py-2.5 shadow-sm">
-        <input id="search-input" type="search" oninput="renderRestaurants()" placeholder="Que voulez-vous manger ?"
-          class="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-slate-400">
-        <svg class="w-4 h-4 text-slate-500 shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      <div class="px-4 pb-3.5 flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="setTab('home')" class="w-10 h-10 rounded-full bg-[#1b2a4a] text-white font-extrabold text-base flex items-center justify-center shrink-0 shadow">
+          D
+        </button>
+        <div class="flex-1 min-w-0 flex items-center bg-white text-slate-900 rounded-full px-4 py-2.5 shadow-sm">
+          <input id="search-input" type="search" oninput="renderRestaurants()" placeholder="Que voulez-vous manger ?"
+            class="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-slate-400">
+          <svg class="w-4 h-4 text-slate-500 shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <button type="button" onclick="openAddressModal()" class="w-full bg-white text-slate-900 px-4 py-3 flex items-center justify-between text-sm border-b border-slate-100 min-w-0">
+      <span class="flex items-center gap-2.5 min-w-0">
+        <svg class="w-5 h-5 text-[#CC3800] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M12 21s-6-5.35-6-11a6 6 0 0 1 12 0c0 5.65-6 11-6 11Z"/><circle cx="12" cy="10" r="2.5"/>
         </svg>
+        <span class="text-slate-700 shrink-0"><strong>Où livrer ?</strong></span>
+        <span id="address-label" class="text-[#CC3800] font-semibold truncate">Ajouter une adresse</span>
+      </span>
+      <span class="text-slate-400 text-lg leading-none shrink-0 ml-2">›</span>
+    </button>
+
+    <main class="px-4 py-4 space-y-5 w-full min-w-0">
+      <section class="grid grid-cols-3 gap-2.5 w-full min-w-0">
+        <button type="button" onclick="openServiceModal('Réserver')" class="group relative h-40 min-w-0 rounded-2xl overflow-hidden text-left shadow-sm bg-slate-900">
+          <img alt="Réserver une table" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=75" onerror="this.style.display='none'">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"></div>
+          <span class="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-[#CC3800] text-white flex items-center justify-center text-xs font-bold shadow">▦</span>
+          <div class="absolute bottom-2.5 left-2.5 right-2 text-white">
+            <div class="font-extrabold text-sm leading-tight truncate">Réserver</div>
+            <div class="text-[11px] text-white/85 truncate">Une table</div>
+          </div>
+        </button>
+
+        <button type="button" onclick="openServiceModal('Courses')" class="group relative h-40 min-w-0 rounded-2xl overflow-hidden text-left shadow-sm bg-emerald-950">
+          <img alt="Courses épicerie livrée" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=75" onerror="this.style.display='none'">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"></div>
+          <span class="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-[#CC3800] text-white flex items-center justify-center text-xs font-bold shadow">🛍</span>
+          <div class="absolute bottom-2.5 left-2.5 right-2 text-white">
+            <div class="font-extrabold text-sm leading-tight truncate">Courses</div>
+            <div class="text-[11px] text-white/85 truncate">Épicerie livrée</div>
+          </div>
+        </button>
+
+        <button type="button" onclick="openServiceModal('Colis')" class="group relative h-40 min-w-0 rounded-2xl overflow-hidden text-left shadow-sm bg-amber-950">
+          <img alt="Colis envoyer en ville" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=500&q=75" onerror="this.style.display='none'">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"></div>
+          <span class="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-[#CC3800] text-white flex items-center justify-center text-xs font-bold shadow">📦</span>
+          <div class="absolute bottom-2.5 left-2.5 right-2 text-white">
+            <div class="font-extrabold text-sm leading-tight truncate">Colis</div>
+            <div class="text-[11px] text-white/85 truncate">Envoyer en ville</div>
+          </div>
+        </button>
+      </section>
+
+      <section class="space-y-2.5 min-w-0">
+        <h2 class="text-xl font-extrabold text-slate-900">Envie de quoi ?</h2>
+        <div class="flex gap-3.5 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" onclick="quickSearch('Poulet')" class="flex flex-col items-center gap-1.5 shrink-0">
+            <span class="w-16 h-16 rounded-2xl bg-amber-50 flex items-center justify-center text-3xl">🍗</span>
+            <span class="text-xs font-semibold text-slate-700">Poulet</span>
+          </button>
+          <button type="button" onclick="quickSearch('Pizza')" class="flex flex-col items-center gap-1.5 shrink-0">
+            <span class="w-16 h-16 rounded-2xl bg-orange-50 flex items-center justify-center text-3xl">🍕</span>
+            <span class="text-xs font-semibold text-slate-700">Pizza</span>
+          </button>
+          <button type="button" onclick="quickSearch('Burger')" class="flex flex-col items-center gap-1.5 shrink-0">
+            <span class="w-16 h-16 rounded-2xl bg-sky-50 flex items-center justify-center text-3xl">🍔</span>
+            <span class="text-xs font-semibold text-slate-700">Burgers</span>
+          </button>
+          <button type="button" onclick="quickSearch('Chawarma')" class="flex flex-col items-center gap-1.5 shrink-0">
+            <span class="w-16 h-16 rounded-2xl bg-yellow-50 flex items-center justify-center text-3xl">🌯</span>
+            <span class="text-xs font-semibold text-slate-700">Chawarma</span>
+          </button>
+          <button type="button" onclick="quickSearch('Grill')" class="flex flex-col items-center gap-1.5 shrink-0">
+            <span class="w-16 h-16 rounded-2xl bg-emerald-50 flex items-center justify-center text-3xl">🍢</span>
+            <span class="text-xs font-semibold text-slate-700">Grillades</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="space-y-3 min-w-0">
+        <h2 class="text-xl font-extrabold text-slate-900">Restaurants à N'Djamena</h2>
+        <div id="filter-bar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-[#CC3800] text-white shrink-0">Tous</button>
+          <button type="button" data-filter="open" onclick="setFilter('open')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 shrink-0">Ouverts</button>
+          <button type="button" data-filter="top" onclick="setFilter('top')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 shrink-0">Mieux notés</button>
+          <button type="button" data-filter="fast" onclick="setFilter('fast')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 shrink-0">30 min max</button>
+        </div>
+        <div id="restaurants-list" class="space-y-3"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= VUE COMPTE ================= -->
+  <div id="view-account" class="hidden pb-10">
+    <section class="bg-[#CC3800] text-white px-4 pt-5 pb-14">
+      <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-extrabold">Mon compte</h1>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="shareApp()" class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center text-base" aria-label="Partager">↑</button>
+          <button type="button" onclick="openAdminModal()" class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center text-base" aria-label="Admin">⚙</button>
+        </div>
       </div>
+      <div class="flex items-center gap-3.5 mt-4">
+        <div class="w-14 h-14 rounded-full bg-white text-[#CC3800] font-extrabold text-xl flex items-center justify-center shrink-0">D</div>
+        <div>
+          <div class="text-lg font-extrabold leading-tight">Djorou Jr</div>
+          <div class="text-sm text-white/85">+23566197766</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="px-4 -mt-9 space-y-4">
+      <!-- Carte Bonus -->
+      <div class="bg-white rounded-3xl p-4 shadow-md border border-orange-100/70 flex items-start justify-between">
+        <div>
+          <div class="text-sm font-bold text-slate-800">Bonus Djorou Express</div>
+          <div class="text-3xl font-extrabold text-[#CC3800] mt-1">0 XAF</div>
+          <div class="text-xs text-slate-500 mt-1">Vos bonus apparaîtront ici.</div>
+        </div>
+        <button type="button" onclick="openAdminModal()" class="w-9 h-9 rounded-full bg-orange-50 text-[#CC3800] flex items-center justify-center text-sm font-bold">↺</button>
+      </div>
+
+      <!-- Grille 2x2 -->
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" onclick="openAddressModal()" class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm text-left">
+          <div class="text-[#CC3800] text-lg">⌖</div>
+          <div class="font-bold text-sm text-slate-900 mt-1.5">Adresses</div>
+          <div id="account-address-sub" class="text-xs font-semibold text-[#CC3800] truncate">+ Ajouter</div>
+        </button>
+        <button type="button" onclick="showFavoritesToast()" class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm text-left">
+          <div class="text-[#CC3800] text-lg">♡</div>
+          <div class="font-bold text-sm text-slate-900 mt-1.5">Favoris</div>
+          <div id="account-fav-count" class="text-xs text-slate-500">0 enregistrés</div>
+        </button>
+        <button type="button" onclick="showToast('7 offres actives à N\'Djamena')" class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm text-left">
+          <div class="text-[#CC3800] text-lg">🏷</div>
+          <div class="font-bold text-sm text-slate-900 mt-1.5">Offres</div>
+          <div class="text-xs text-slate-500">7 actives</div>
+        </button>
+        <button type="button" onclick="openAdminModal()" class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm text-left">
+          <div class="text-[#CC3800] text-lg">🔔</div>
+          <div class="font-bold text-sm text-slate-900 mt-1.5">Notifications</div>
+          <div id="account-orders-count" class="text-xs text-slate-500">Aucune</div>
+        </button>
+      </div>
+
+      <!-- Préférences -->
+      <div class="space-y-2">
+        <div class="text-xs font-bold text-slate-500 px-1">Préférences</div>
+        <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-sm space-y-4">
+          <div>
+            <div class="text-sm font-bold text-slate-800 mb-2.5">🌐 Langue</div>
+            <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-full text-xs font-bold">
+              <button type="button" data-lang="FR" onclick="setLang('FR')" class="lang-pill py-2 rounded-full bg-[#CC3800] text-white">Français</button>
+              <button type="button" data-lang="AR" onclick="setLang('AR')" class="lang-pill py-2 rounded-full text-slate-700">العربية</button>
+              <button type="button" data-lang="EN" onclick="setLang('EN')" class="lang-pill py-2 rounded-full text-slate-700">English</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+            <div>
+              <div class="text-sm font-bold text-slate-800">🔔 Recevoir les notifications</div>
+              <div id="notif-status" class="text-xs text-emerald-600 font-semibold">● Activées</div>
+            </div>
+            <button type="button" id="notif-toggle" onclick="toggleNotif()" class="w-12 h-7 rounded-full bg-[#CC3800] p-1 flex justify-end transition">
+              <span class="w-5 h-5 rounded-full bg-white shadow"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aide et informations -->
+      <div class="space-y-2">
+        <div class="text-xs font-bold text-slate-500 px-1">Aide et informations</div>
+        <div class="bg-white rounded-3xl border border-slate-100 shadow-sm divide-y divide-slate-100 text-sm font-semibold text-slate-800">
+          <button type="button" onclick="openSupportModal()" class="w-full px-4 py-3.5 flex items-center justify-between">
+            <span>💬 Contacter le support</span><span class="text-slate-400">›</span>
+          </button>
+          <button type="button" onclick="shareApp()" class="w-full px-4 py-3.5 flex items-center justify-between">
+            <span>↑ Partager l'application</span><span class="text-slate-400">›</span>
+          </button>
+          <button type="button" onclick="showToast('Conditions d\'utilisation — Djorou Express')" class="w-full px-4 py-3.5 flex items-center justify-between">
+            <span>📄 Conditions d'utilisation</span><span class="text-slate-400">↗</span>
+          </button>
+          <button type="button" onclick="showToast('Politique de confidentialité — Djorou Express')" class="w-full px-4 py-3.5 flex items-center justify-between">
+            <span>🛡 Politique de confidentialité</span><span class="text-slate-400">↗</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" onclick="setTab('home'); showToast('Session réinitialisée')" class="w-full py-3 rounded-2xl text-red-600 font-bold text-sm flex items-center justify-center gap-2">
+        <span>↪</span><span>Se déconnecter</span>
+      </button>
     </div>
-  </header>
+  </div>
 
-  <button type="button" onclick="openAddressModal()" class="w-full bg-white text-slate-900 px-4 py-3 flex items-center justify-between text-sm border-b border-slate-100 min-w-0">
-    <span class="flex items-center gap-2.5 min-w-0">
-      <svg class="w-5 h-5 text-[#CC3800] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path d="M12 21s-6-5.35-6-11a6 6 0 0 1 12 0c0 5.65-6 11-6 11Z"/><circle cx="12" cy="10" r="2.5"/>
-      </svg>
-      <span class="text-slate-700 shrink-0"><strong>Où livrer ?</strong></span>
-      <span id="address-label" class="text-[#CC3800] font-semibold truncate">Ajouter une adresse</span>
-    </span>
-    <span class="text-slate-400 text-lg leading-none shrink-0 ml-2">›</span>
-  </button>
-
-  <main class="px-4 py-4 space-y-5 w-full min-w-0">
-    <section class="grid grid-cols-3 gap-2.5 w-full min-w-0">
-      <button type="button" onclick="openServiceModal('Réserver')" class="group relative h-40 min-w-0 rounded-2xl overflow-hidden text-left shadow-sm bg-slate-900">
-        <img alt="Réserver une table" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=75" onerror="this.style.display='none'">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"></div>
-        <span class="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-[#CC3800] text-white flex items-center justify-center text-xs font-bold shadow">▦</span>
-        <div class="absolute bottom-2.5 left-2.5 right-2 text-white">
-          <div class="font-extrabold text-sm leading-tight truncate">Réserver</div>
-          <div class="text-[11px] text-white/85 truncate">Une table</div>
-        </div>
-      </button>
-
-      <button type="button" onclick="openServiceModal('Courses')" class="group relative h-40 min-w-0 rounded-2xl overflow-hidden text-left shadow-sm bg-emerald-950">
-        <img alt="Courses épicerie livrée" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=75" onerror="this.style.display='none'">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"></div>
-        <span class="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-[#CC3800] text-white flex items-center justify-center text-xs font-bold shadow">🛍</span>
-        <div class="absolute bottom-2.5 left-2.5 right-2 text-white">
-          <div class="font-extrabold text-sm leading-tight truncate">Courses</div>
-          <div class="text-[11px] text-white/85 truncate">Épicerie livrée</div>
-        </div>
-      </button>
-
-      <button type="button" onclick="openServiceModal('Colis')" class="group relative h-40 min-w-0 rounded-2xl overflow-hidden text-left shadow-sm bg-amber-950">
-        <img alt="Colis envoyer en ville" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=500&q=75" onerror="this.style.display='none'">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"></div>
-        <span class="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-[#CC3800] text-white flex items-center justify-center text-xs font-bold shadow">📦</span>
-        <div class="absolute bottom-2.5 left-2.5 right-2 text-white">
-          <div class="font-extrabold text-sm leading-tight truncate">Colis</div>
-          <div class="text-[11px] text-white/85 truncate">Envoyer en ville</div>
-        </div>
-      </button>
-    </section>
-
-    <section class="space-y-2.5 min-w-0">
-      <h2 class="text-xl font-extrabold text-slate-900">Envie de quoi ?</h2>
-      <div class="flex gap-3.5 overflow-x-auto no-scrollbar pb-1">
-        <button type="button" onclick="quickSearch('Poulet')" class="flex flex-col items-center gap-1.5 shrink-0">
-          <span class="w-16 h-16 rounded-2xl bg-amber-50 flex items-center justify-center text-3xl">🍗</span>
-          <span class="text-xs font-semibold text-slate-700">Poulet</span>
-        </button>
-        <button type="button" onclick="quickSearch('Pizza')" class="flex flex-col items-center gap-1.5 shrink-0">
-          <span class="w-16 h-16 rounded-2xl bg-orange-50 flex items-center justify-center text-3xl">🍕</span>
-          <span class="text-xs font-semibold text-slate-700">Pizza</span>
-        </button>
-        <button type="button" onclick="quickSearch('Burger')" class="flex flex-col items-center gap-1.5 shrink-0">
-          <span class="w-16 h-16 rounded-2xl bg-sky-50 flex items-center justify-center text-3xl">🍔</span>
-          <span class="text-xs font-semibold text-slate-700">Burgers</span>
-        </button>
-        <button type="button" onclick="quickSearch('Chawarma')" class="flex flex-col items-center gap-1.5 shrink-0">
-          <span class="w-16 h-16 rounded-2xl bg-yellow-50 flex items-center justify-center text-3xl">🌯</span>
-          <span class="text-xs font-semibold text-slate-700">Chawarma</span>
-        </button>
-        <button type="button" onclick="quickSearch('Grill')" class="flex flex-col items-center gap-1.5 shrink-0">
-          <span class="w-16 h-16 rounded-2xl bg-emerald-50 flex items-center justify-center text-3xl">🍢</span>
-          <span class="text-xs font-semibold text-slate-700">Grillades</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="space-y-3 min-w-0">
-      <h2 class="text-xl font-extrabold text-slate-900">Restaurants à N'Djamena</h2>
-      <div id="filter-bar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-[#CC3800] text-white shrink-0">Tous</button>
-        <button type="button" data-filter="open" onclick="setFilter('open')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 shrink-0">Ouverts</button>
-        <button type="button" data-filter="top" onclick="setFilter('top')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 shrink-0">Mieux notés</button>
-        <button type="button" data-filter="fast" onclick="setFilter('fast')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 shrink-0">30 min max</button>
-      </div>
-      <div id="restaurants-list" class="space-y-3"></div>
-    </section>
-  </main>
-
+  <!-- Barre inférieure flottante -->
   <nav class="fixed bottom-3 inset-x-4 z-30 bg-white border border-slate-200/90 rounded-full shadow-xl px-2 py-1.5 grid grid-cols-4 gap-1 text-xs font-bold">
     <button type="button" data-nav="home" onclick="setTab('home')" class="nav-btn flex items-center justify-center gap-1.5 py-2 rounded-full bg-[#CC3800] text-white">
       <span>⌂</span><span>Accueil</span>
@@ -159,33 +266,33 @@
         <path d="M4 6h16M4 12h16M4 18h10"/>
       </svg>
     </button>
-    <button type="button" data-nav="account" onclick="setTab('account')" class="nav-btn flex items-center justify-center py-2 rounded-full text-slate-600" aria-label="Compte">
+    <button type="button" data-nav="account" onclick="setTab('account')" class="nav-btn flex items-center justify-center gap-1.5 py-2 rounded-full text-slate-600" aria-label="Compte">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
         <circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/>
       </svg>
+      <span class="nav-label hidden">Compte</span>
     </button>
   </nav>
 
-  <!-- Modale Fiche & Menu Restaurant -->
-  <div id="modal-restaurant" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end">
-    <div class="w-full max-h-[82vh] overflow-y-auto bg-white rounded-t-3xl p-5 space-y-4">
+  <!-- Modales -->
+  <div id="modal-restaurant" class="hidden fixed inset-0 z-50 bg-black/55 flex items-end">
+    <div class="w-full max-h-[85vh] overflow-y-auto bg-white rounded-t-3xl p-5 space-y-4">
       <div class="flex items-start justify-between gap-3">
-        <div>
-          <h3 id="resto-modal-title" class="text-lg font-extrabold text-slate-900">Restaurant</h3>
+        <div class="min-w-0">
+          <h3 id="resto-modal-title" class="text-lg font-extrabold text-slate-900 truncate">Restaurant</h3>
           <p id="resto-modal-sub" class="text-xs text-slate-500"></p>
         </div>
-        <button type="button" onclick="closeAllModals()" class="text-sm font-bold text-slate-500">Fermer</button>
+        <button type="button" onclick="closeAllModals()" class="px-3 py-1.5 rounded-full bg-slate-100 text-xs font-bold text-slate-700 shrink-0">Fermer</button>
       </div>
       <div id="resto-menu-list" class="space-y-2.5"></div>
     </div>
   </div>
 
-  <!-- Modale Adresse & Géolocalisation -->
-  <div id="modal-address" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end">
-    <div class="w-full max-h-[82vh] overflow-y-auto bg-white rounded-t-3xl p-5 space-y-3">
-      <div class="flex items-center justify-between">
+  <div id="modal-address" class="hidden fixed inset-0 z-50 bg-black/55 flex items-end">
+    <div class="w-full max-h-[85vh] overflow-y-auto bg-white rounded-t-3xl p-5 space-y-3">
+      <div class="flex items-center justify-between gap-2">
         <h3 class="text-lg font-extrabold text-[#CC3800]">Où livrer ?</h3>
-        <button type="button" onclick="closeAllModals()" class="text-sm font-bold text-slate-500">Fermer</button>
+        <button type="button" onclick="closeAllModals()" class="px-3 py-1.5 rounded-full bg-slate-100 text-xs font-bold text-slate-700 shrink-0">Fermer</button>
       </div>
       <button type="button" onclick="detectExactLocation()" class="w-full py-2.5 px-4 rounded-xl bg-[#CC3800] text-white text-sm font-bold flex items-center justify-center gap-2">
         <span>◎</span><span>Utiliser ma géolocalisation exacte</span>
@@ -199,12 +306,11 @@
     </div>
   </div>
 
-  <!-- Modale Panier -->
-  <div id="modal-cart" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end">
-    <div class="w-full max-h-[82vh] overflow-y-auto bg-white rounded-t-3xl p-5 space-y-3">
-      <div class="flex items-center justify-between">
+  <div id="modal-cart" class="hidden fixed inset-0 z-50 bg-black/55 flex items-end">
+    <div class="w-full max-h-[85vh] overflow-y-auto bg-white rounded-t-3xl p-5 space-y-3">
+      <div class="flex items-center justify-between gap-2">
         <h3 class="text-lg font-extrabold">Votre panier</h3>
-        <button type="button" onclick="closeAllModals()" class="text-sm font-bold text-slate-500">Fermer</button>
+        <button type="button" onclick="closeAllModals()" class="px-3 py-1.5 rounded-full bg-slate-100 text-xs font-bold text-slate-700 shrink-0">Fermer</button>
       </div>
       <div id="cart-items" class="text-sm text-slate-600 max-h-48 overflow-y-auto space-y-1.5">Panier vide.</div>
       <div class="flex items-center justify-between text-sm font-extrabold pt-1">
@@ -223,38 +329,39 @@
     </div>
   </div>
 
-  <!-- Modale Service Dédiée (Réserver / Courses / Colis) -->
-  <div id="modal-service" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end">
-    <div class="w-full max-h-[82vh] overflow-y-auto bg-white rounded-t-3xl p-5 space-y-3">
-      <div class="flex items-center justify-between">
-        <h3 id="service-title" class="text-lg font-extrabold text-[#CC3800]">Service</h3>
-        <button type="button" onclick="closeAllModals()" class="text-sm font-bold text-slate-500">Fermer</button>
+  <div id="modal-service" class="hidden fixed inset-0 z-50 bg-black/55 flex items-end">
+    <div class="w-full max-h-[85vh] overflow-y-auto bg-white rounded-t-3xl p-5 space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 id="service-title" class="text-lg font-extrabold text-[#CC3800]">Service</h3>
+          <p id="service-subtitle" class="text-xs text-slate-500"></p>
+        </div>
+        <button type="button" onclick="closeAllModals()" class="px-3 py-1.5 rounded-full bg-slate-100 text-xs font-bold text-slate-700 shrink-0">Fermer</button>
       </div>
       <div id="service-fields" class="space-y-2.5"></div>
-      <button type="button" onclick="submitService()" class="w-full py-2.5 rounded-xl bg-[#CC3800] text-white text-sm font-bold">Envoyer la demande sur WhatsApp</button>
+      <div id="service-extra-actions" class="hidden"></div>
+      <button type="button" onclick="submitService()" class="w-full py-3 rounded-xl bg-[#CC3800] text-white text-sm font-bold">Envoyer la demande sur WhatsApp</button>
     </div>
   </div>
 
-  <!-- Modale Support -->
-  <div id="modal-support" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end">
+  <div id="modal-support" class="hidden fixed inset-0 z-50 bg-black/55 flex items-end">
     <div class="w-full bg-white rounded-t-3xl p-5 space-y-3">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-2">
         <h3 class="text-lg font-extrabold text-[#CC3800]">Support Djorou Express</h3>
-        <button type="button" onclick="closeAllModals()" class="text-sm font-bold text-slate-500">Fermer</button>
+        <button type="button" onclick="closeAllModals()" class="px-3 py-1.5 rounded-full bg-slate-100 text-xs font-bold text-slate-700 shrink-0">Fermer</button>
       </div>
       <p class="text-sm text-slate-600">Notre équipe à N'Djamena est disponible au +235 66 19 77 66.</p>
       <a href="https://wa.me/23566197766?text=Bonjour%20Djorou%20Express" target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-[#25D366] text-white font-bold text-sm">Contacter sur WhatsApp</a>
     </div>
   </div>
 
-  <!-- Modale Admin -->
-  <div id="modal-admin" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end">
-    <div class="w-full max-h-[82vh] overflow-y-auto bg-white rounded-t-3xl p-5 space-y-3">
-      <div class="flex items-center justify-between">
+  <div id="modal-admin" class="hidden fixed inset-0 z-50 bg-black/55 flex items-end">
+    <div class="w-full max-h-[85vh] overflow-y-auto bg-white rounded-t-3xl p-5 space-y-3">
+      <div class="flex items-center justify-between gap-2">
         <h3 class="text-lg font-extrabold text-[#CC3800]">Espace Admin & Commandes</h3>
-        <button type="button" onclick="closeAllModals()" class="text-sm font-bold text-slate-500">Fermer</button>
+        <button type="button" onclick="closeAllModals()" class="px-3 py-1.5 rounded-full bg-slate-100 text-xs font-bold text-slate-700 shrink-0">Fermer</button>
       </div>
-      <div id="orders-history" class="text-xs text-slate-600 max-h-44 overflow-y-auto space-y-1.5 border rounded-xl p-3 bg-slate-50">Aucune commande enregistrée.</div>
+      <div id="orders-history" class="text-xs text-slate-600 max-h-48 overflow-y-auto space-y-1.5 border rounded-xl p-3 bg-slate-50">Aucune commande enregistrée.</div>
       <div class="grid grid-cols-2 gap-2">
         <button type="button" onclick="clearOrders()" class="py-2.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">Vider l'historique</button>
         <button type="button" onclick="closeAllModals(); showToast('Déconnexion admin')" class="py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Fermer la session</button>
@@ -269,32 +376,15 @@
     const ADMIN_PIN = "1234";
 
     const RESTAURANTS = [
-      {
-        id: 1, name: "Azur Garden", tags: "Poulet, pizza", zone: "Sabangali", open: true, rating: 4.3, eta: 25, emoji: "🍗",
-        menu: [
-          { id: "az-1", name: "Poulet braisé entier", price: 6500 },
-          { id: "az-2", name: "Pizza Margherita", price: 5500 }
-        ]
-      },
-      {
-        id: 2, name: "Le Sahel Grill", tags: "Grillades, burgers", zone: "Moursal", open: true, rating: 4.8, eta: 25, emoji: "🍢",
-        menu: [
-          { id: "sg-1", name: "Brochettes bœuf", price: 4500 },
-          { id: "sg-2", name: "Burger Sahel", price: 3500 }
-        ]
-      },
-      {
-        id: 3, name: "Saveurs du Chari", tags: "Chawarma, cuisine locale", zone: "Diguel", open: false, rating: 4.6, eta: 40, emoji: "🌯",
-        menu: [
-          { id: "sc-1", name: "Chawarma poulet", price: 2500 },
-          { id: "sc-2", name: "Plat du Chari", price: 4000 }
-        ]
-      }
+      { id: 1, name: "Azur Garden", tags: "Poulet, pizza", zone: "Sabangali", open: true, rating: 4.3, eta: 25, emoji: "🍗", menu: [{ id: "az-1", name: "Poulet braisé entier", price: 6500 }, { id: "az-2", name: "Pizza Margherita", price: 5500 }] },
+      { id: 2, name: "Le Sahel Grill", tags: "Grillades, burgers", zone: "Moursal", open: true, rating: 4.8, eta: 25, emoji: "🍢", menu: [{ id: "sg-1", name: "Brochettes bœuf", price: 4500 }, { id: "sg-2", name: "Burger Sahel", price: 3500 }] },
+      { id: 3, name: "Saveurs du Chari", tags: "Chawarma, cuisine locale", zone: "Diguel", open: false, rating: 4.6, eta: 40, emoji: "🌯", menu: [{ id: "sc-1", name: "Chawarma poulet", price: 2500 }, { id: "sc-2", name: "Plat du Chari", price: 4000 }] }
     ];
 
     let currentFilter = "all";
     let currentService = "Réserver";
     let lang = "FR";
+    let notifEnabled = true;
     let cart = JSON.parse(localStorage.getItem("djorou_cart") || "[]");
     let orders = JSON.parse(localStorage.getItem("djorou_orders") || "[]");
     let favorites = JSON.parse(localStorage.getItem("djorou_favorites") || "[]");
@@ -311,6 +401,14 @@
       localStorage.setItem("djorou_orders", JSON.stringify(orders));
       localStorage.setItem("djorou_favorites", JSON.stringify(favorites));
       updateCartBadge();
+      syncAccountMeta();
+    }
+
+    function syncAccountMeta() {
+      const addr = sanitizeAddress(localStorage.getItem("djorou_address") || "");
+      document.getElementById("account-address-sub").textContent = addr || "+ Ajouter";
+      document.getElementById("account-fav-count").textContent = `${favorites.length} enregistrés`;
+      document.getElementById("account-orders-count").textContent = orders.length ? `${orders.length} commande(s)` : "Aucune";
     }
 
     function updateCartBadge() {
@@ -327,10 +425,41 @@
       window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
     }
 
-    function toggleLang() {
-      lang = lang === "FR" ? "EN" : "FR";
-      document.getElementById("lang-label").textContent = lang;
-      showToast(lang === "FR" ? "Langue : Français" : "Language: English");
+    function setLang(code) {
+      lang = code;
+      document.getElementById("lang-label").textContent = code;
+      document.querySelectorAll(".lang-pill").forEach((btn) => {
+        const active = btn.dataset.lang === code;
+        btn.className = "lang-pill py-2 rounded-full " + (active ? "bg-[#CC3800] text-white" : "text-slate-700");
+      });
+      showToast(`Langue : ${code}`);
+    }
+
+    function cycleLang() {
+      const order = ["FR", "AR", "EN"];
+      setLang(order[(order.indexOf(lang) + 1) % order.length]);
+    }
+
+    function toggleNotif() {
+      notifEnabled = !notifEnabled;
+      const btn = document.getElementById("notif-toggle");
+      const st = document.getElementById("notif-status");
+      btn.className = "w-12 h-7 rounded-full p-1 flex transition " + (notifEnabled ? "bg-[#CC3800] justify-end" : "bg-slate-300 justify-start");
+      st.className = "text-xs font-semibold " + (notifEnabled ? "text-emerald-600" : "text-slate-500");
+      st.textContent = notifEnabled ? "● Activées" : "○ Désactivées";
+      showToast(notifEnabled ? "Notifications activées" : "Notifications désactivées");
+    }
+
+    function shareApp() {
+      const url = window.location.href;
+      if (navigator.share) navigator.share({ title: "Djorou Express", url }).catch(() => {});
+      else showToast("Lien : " + url);
+    }
+
+    function showFavoritesToast() {
+      if (!favorites.length) return showToast("Aucun favori enregistré");
+      const names = RESTAURANTS.filter((r) => favorites.includes(r.id)).map((r) => r.name).join(", ");
+      showToast("Favoris : " + names);
     }
 
     function closeAllModals() {
@@ -339,14 +468,29 @@
 
     function setTab(tab) {
       closeAllModals();
+      const showAccount = tab === "account";
+      document.getElementById("view-home").classList.toggle("hidden", showAccount);
+      document.getElementById("view-account").classList.toggle("hidden", !showAccount);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
       document.querySelectorAll(".nav-btn").forEach((btn) => {
-        const active = btn.dataset.nav === tab;
-        btn.className = "nav-btn flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-bold " +
-          (active ? "bg-[#CC3800] text-white" : "text-slate-600");
+        const active = btn.dataset.nav === tab || (tab === "search" && btn.dataset.nav === "home");
+        const label = btn.querySelector(".nav-label");
+        if (btn.dataset.nav === "account") {
+          btn.className = "nav-btn flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-bold " +
+            (tab === "account" ? "bg-[#CC3800] text-white" : "text-slate-600");
+          if (label) label.classList.toggle("hidden", tab !== "account");
+        } else if (btn.dataset.nav === "home") {
+          btn.className = "nav-btn flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-bold " +
+            (!showAccount ? "bg-[#CC3800] text-white" : "text-slate-600");
+        } else {
+          btn.className = "nav-btn flex items-center justify-center py-2 rounded-full text-xs font-bold text-slate-600";
+        }
       });
+
       if (tab === "search") document.getElementById("search-input")?.focus();
       if (tab === "orders") openCartModal();
-      if (tab === "account") openAdminModal();
+      if (tab === "account") syncAccountMeta();
     }
 
     function toggleFavorite(id, ev) {
@@ -366,8 +510,8 @@
       document.getElementById("resto-modal-sub").textContent = `${resto.tags} · ${resto.zone} · ★ ${resto.rating} · ${resto.eta} min`;
       document.getElementById("resto-menu-list").innerHTML = resto.menu.map((m) => `
         <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-slate-100 bg-slate-50/70">
-          <div>
-            <div class="text-sm font-bold text-slate-900">${m.name}</div>
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-slate-900 truncate">${m.name}</div>
             <div class="text-xs text-slate-500">${m.price.toLocaleString()} FCFA</div>
           </div>
           <button type="button" onclick="addMenuItem('${m.id}', '${m.name.replace(/'/g, "\\'")}', ${m.price})" class="px-3.5 py-2 rounded-full bg-[#CC3800] text-white text-xs font-bold shrink-0">Ajouter</button>
@@ -384,34 +528,92 @@
       showToast(`${name} ajouté au panier`);
     }
 
+    function addGroceryQuick(name, price) {
+      addMenuItem(`srv-${name.toLowerCase()}`, `Course : ${name}`, price);
+    }
+
     function openServiceModal(service) {
       currentService = service;
       closeAllModals();
       document.getElementById("service-title").textContent = `${service} — Djorou Express`;
+      const sub = document.getElementById("service-subtitle");
       const fields = document.getElementById("service-fields");
+      const extra = document.getElementById("service-extra-actions");
+      extra.classList.add("hidden");
+      extra.innerHTML = "";
+
       if (service === "Réserver") {
+        sub.textContent = "Réservez une table à N'Djamena";
         fields.innerHTML = `
-          <input id="srv-1" type="text" placeholder="Restaurant souhaité (ex. Azur Garden)" class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none">
-          <input id="srv-2" type="text" placeholder="Nombre de personnes & heure (ex. 4 pers, 20h)" class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none">
+          <select id="srv-resto" class="w-full px-3.5 py-2.5 rounded-xl border text-sm bg-white">
+            <option value="Azur Garden">Azur Garden (Sabangali)</option>
+            <option value="Le Sahel Grill">Le Sahel Grill (Moursal)</option>
+            <option value="Saveurs du Chari">Saveurs du Chari (Diguel)</option>
+          </select>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="srv-date" type="date" class="w-full px-3 py-2.5 rounded-xl border text-sm">
+            <input id="srv-time" type="time" value="20:00" class="w-full px-3 py-2.5 rounded-xl border text-sm">
+          </div>
+          <input id="srv-guests" type="number" min="1" max="30" value="4" placeholder="Nombre de personnes" class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none">
+          <input id="srv-contact" type="tel" placeholder="Votre nom & téléphone" class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none">
         `;
       } else if (service === "Courses") {
+        sub.textContent = "Épicerie livrée à domicile";
         fields.innerHTML = `
-          <input id="srv-1" type="text" placeholder="Marché / boutique (ex. Supermarché local)" class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none">
-          <input id="srv-2" type="text" placeholder="Liste des articles (riz, huile, légumes...)" class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none">
+          <input id="srv-shop" type="text" placeholder="Marché / boutique (ex. Supermarché central)" class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none">
+          <textarea id="srv-list" rows="3" placeholder="Liste des courses (riz, huile, légumes, eau...)" class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none"></textarea>
+        `;
+        extra.classList.remove("hidden");
+        extra.innerHTML = `
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="addGroceryQuick('Riz 5kg', 4500)" class="px-3 py-1.5 rounded-full bg-slate-100 text-xs font-bold">+ Riz 5kg</button>
+            <button type="button" onclick="addGroceryQuick('Huile 2L', 3500)" class="px-3 py-1.5 rounded-full bg-slate-100 text-xs font-bold">+ Huile 2L</button>
+            <button type="button" onclick="addGroceryQuick('Pack eau', 3000)" class="px-3 py-1.5 rounded-full bg-slate-100 text-xs font-bold">+ Pack eau</button>
+          </div>
         `;
       } else {
+        sub.textContent = "Envoyer un colis en ville";
         fields.innerHTML = `
-          <input id="srv-1" type="text" placeholder="Destinataire & téléphone" class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none">
-          <input id="srv-2" type="text" placeholder="Nature & poids du colis (ex. pli, carton)" class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none">
+          <input id="srv-dest" type="text" placeholder="Quartier d'arrivée & téléphone destinataire" class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none">
+          <input id="srv-parcel" type="text" placeholder="Nature & poids (ex. pli, carton léger)" class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none">
+          <select id="srv-fee" class="w-full px-3.5 py-2.5 rounded-xl border text-sm bg-white">
+            <option value="Express Moto (1500 FCFA)">Express Moto — 1 500 FCFA</option>
+            <option value="Colis Moyen (2500 FCFA)">Colis Moyen — 2 500 FCFA</option>
+            <option value="Livraison Véhicule (5000 FCFA)">Livraison Véhicule — 5 000 FCFA</option>
+          </select>
         `;
       }
       document.getElementById("modal-service").classList.remove("hidden");
     }
 
     function submitService() {
-      const f1 = document.getElementById("srv-1")?.value.trim() || "";
-      const f2 = document.getElementById("srv-2")?.value.trim() || "";
-      const msg = `Djorou Express — ${currentService}\nAdresse: ${getAddressForMessage()}\nInfos: ${f1} | ${f2}`;
+      const addr = getAddressForMessage();
+      let summary = "";
+      let total = 0;
+
+      if (currentService === "Réserver") {
+        const resto = document.getElementById("srv-resto")?.value || "";
+        const date = document.getElementById("srv-date")?.value || "Aujourd'hui";
+        const time = document.getElementById("srv-time")?.value || "";
+        const guests = document.getElementById("srv-guests")?.value || "2";
+        const contact = document.getElementById("srv-contact")?.value.trim() || "";
+        summary = `Réservation ${resto} (${guests} pers, ${date} ${time}) ${contact}`;
+      } else if (currentService === "Courses") {
+        const shop = document.getElementById("srv-shop")?.value.trim() || "Marché local";
+        const list = document.getElementById("srv-list")?.value.trim() || "Courses standard";
+        summary = `Courses [${shop}]: ${list}`;
+      } else {
+        const dest = document.getElementById("srv-dest")?.value.trim() || "";
+        const parcel = document.getElementById("srv-parcel")?.value.trim() || "";
+        const fee = document.getElementById("srv-fee")?.value || "";
+        total = fee.includes("5000") ? 5000 : fee.includes("2500") ? 2500 : 1500;
+        summary = `Colis -> ${dest} (${parcel}) [${fee}]`;
+      }
+
+      orders.push({ date: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }), payment: currentService, address: addr, total });
+      saveState();
+
+      const msg = `Djorou Express — ${currentService}\nAdresse départ/GPS: ${addr}\nDétails: ${summary}`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
       closeAllModals();
     }
@@ -440,6 +642,7 @@
         localStorage.setItem("djorou_location_meta", JSON.stringify(meta));
       }
       if (el) el.textContent = safe;
+      syncAccountMeta();
     }
 
     function clearSavedAddress() {
@@ -449,6 +652,7 @@
       document.getElementById("address-label").textContent = "Ajouter une adresse";
       document.getElementById("manual-address-input").value = "";
       document.getElementById("gps-status").textContent = "Adresse effacée.";
+      syncAccountMeta();
       showToast("Adresse effacée");
     }
 
@@ -513,8 +717,8 @@
         const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
         box.innerHTML = cart.map((item, idx) => `
           <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
-            <span>${item.qty} × ${item.name}</span>
-            <div class="flex items-center gap-2">
+            <span class="truncate">${item.qty} × ${item.name}</span>
+            <div class="flex items-center gap-2 shrink-0">
               <span class="font-bold">${(item.price * item.qty).toLocaleString()} FCFA</span>
               <button type="button" onclick="removeCartItem(${idx})" class="text-xs text-red-600 font-bold">✕</button>
             </div>
@@ -636,6 +840,7 @@
       localStorage.removeItem("djorou_location_meta");
     }
     updateCartBadge();
+    syncAccountMeta();
     renderRestaurants();
 
     if ("serviceWorker" in navigator) {
