@@ -72,7 +72,7 @@
       <span class="w-5 h-5 rounded-full border-2 border-[#CC3800] flex items-center justify-center shrink-0">
         <span class="w-2 h-2 rounded-full bg-[#CC3800]"></span>
       </span>
-      <span class="text-slate-700"><strong>Où livrer ?</strong></span>
+      <span class="text-slate-700"><strong id="lbl-where">Où livrer ?</strong></span>
       <span id="address-label" class="text-[#CC3800] font-semibold truncate">Ajouter une adresse</span>
     </span>
     <span class="text-slate-400 text-lg leading-none">›</span>
@@ -88,8 +88,8 @@
         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"></div>
         <span class="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-[#CC3800] text-white flex items-center justify-center text-xs font-bold shadow">▦</span>
         <div class="absolute bottom-2.5 left-2.5 right-2 text-white">
-          <div class="font-extrabold text-sm leading-tight">Réserver</div>
-          <div class="text-[11px] text-white/85">Une table</div>
+          <div id="srv-book-title" class="font-extrabold text-sm leading-tight">Réserver</div>
+          <div id="srv-book-sub" class="text-[11px] text-white/85">Une table</div>
         </div>
       </button>
 
@@ -100,8 +100,8 @@
         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"></div>
         <span class="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-[#CC3800] text-white flex items-center justify-center text-xs font-bold shadow">🛍</span>
         <div class="absolute bottom-2.5 left-2.5 right-2 text-white">
-          <div class="font-extrabold text-sm leading-tight">Courses</div>
-          <div class="text-[11px] text-white/85">Épicerie livrée</div>
+          <div id="srv-shop-title" class="font-extrabold text-sm leading-tight">Courses</div>
+          <div id="srv-shop-sub" class="text-[11px] text-white/85">Épicerie livrée</div>
         </div>
       </button>
 
@@ -112,26 +112,26 @@
         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"></div>
         <span class="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-[#CC3800] text-white flex items-center justify-center text-xs font-bold shadow">📦</span>
         <div class="absolute bottom-2.5 left-2.5 right-2 text-white">
-          <div class="font-extrabold text-sm leading-tight">Colis</div>
-          <div class="text-[11px] text-white/85">Envoyer en ville</div>
+          <div id="srv-parcel-title" class="font-extrabold text-sm leading-tight">Colis</div>
+          <div id="srv-parcel-sub" class="text-[11px] text-white/85">Envoyer en ville</div>
         </div>
       </button>
     </section>
 
     <!-- Envie de quoi ? -->
     <section class="space-y-2.5">
-      <h2 class="text-xl font-extrabold text-slate-900">Envie de quoi ?</h2>
+      <h2 id="lbl-craving" class="text-xl font-extrabold text-slate-900">Envie de quoi ?</h2>
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button type="button" onclick="quickSearch('Grill')" class="px-3.5 py-1.5 rounded-full bg-slate-100 text-xs font-bold text-slate-700 shrink-0">Grillades</button>
-        <button type="button" onclick="quickSearch('Chari')" class="px-3.5 py-1.5 rounded-full bg-slate-100 text-xs font-bold text-slate-700 shrink-0">Cuisine locale</button>
-        <button type="button" onclick="quickSearch('Ndjam')" class="px-3.5 py-1.5 rounded-full bg-slate-100 text-xs font-bold text-slate-700 shrink-0">Express</button>
+        <button type="button" onclick="quickSearch('grill')" class="px-3.5 py-1.5 rounded-full bg-slate-100 text-xs font-bold text-slate-700 shrink-0">Grillades</button>
+        <button type="button" onclick="quickSearch('local')" class="px-3.5 py-1.5 rounded-full bg-slate-100 text-xs font-bold text-slate-700 shrink-0">Cuisine locale</button>
+        <button type="button" onclick="quickSearch('express')" class="px-3.5 py-1.5 rounded-full bg-slate-100 text-xs font-bold text-slate-700 shrink-0">Express</button>
         <button type="button" onclick="quickSearch('')" class="px-3.5 py-1.5 rounded-full bg-slate-100 text-xs font-bold text-slate-700 shrink-0">Tout voir</button>
       </div>
     </section>
 
     <!-- Restaurants à N'Djamena -->
     <section class="space-y-3">
-      <h2 class="text-xl font-extrabold text-slate-900">Restaurants à N'Djamena</h2>
+      <h2 id="lbl-restaurants" class="text-xl font-extrabold text-slate-900">Restaurants à N'Djamena</h2>
       <div id="filter-bar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
         <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-[#CC3800] text-white shrink-0">Tous</button>
         <button type="button" data-filter="open" onclick="setFilter('open')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 shrink-0">Ouverts</button>
@@ -142,10 +142,10 @@
     </section>
   </main>
 
-  <!-- Barre inférieure flottante (alignée proprement) -->
+  <!-- Barre inférieure flottante -->
   <nav class="fixed bottom-3 inset-x-4 z-30 bg-white border border-slate-200/90 rounded-full shadow-xl px-2 py-1.5 grid grid-cols-4 gap-1 text-xs font-bold">
     <button type="button" data-nav="home" onclick="setTab('home')" class="nav-btn flex items-center justify-center gap-1.5 py-2 rounded-full bg-[#CC3800] text-white">
-      <span>⌂</span><span>Accueil</span>
+      <span>⌂</span><span id="nav-home">Accueil</span>
     </button>
     <button type="button" data-nav="search" onclick="setTab('search')" class="nav-btn flex items-center justify-center py-2 rounded-full text-slate-600" aria-label="Recherche">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -169,313 +169,4 @@
     <div class="w-full bg-white rounded-t-3xl p-5 space-y-3">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-extrabold">Votre panier</h3>
-        <button type="button" onclick="closeAllModals()" class="text-sm font-bold text-slate-500">Fermer</button>
-      </div>
-      <div id="cart-items" class="text-sm text-slate-600 max-h-48 overflow-y-auto space-y-1.5">Panier vide.</div>
-      <div class="flex items-center justify-between text-sm font-extrabold pt-1">
-        <span>Total estimé</span>
-        <span id="cart-total">0 FCFA</span>
-      </div>
-      <select id="cart-payment" class="w-full px-3 py-2.5 rounded-xl border text-sm bg-white">
-        <option value="Espèces à la livraison">Espèces à la livraison</option>
-        <option value="Airtel Money">Airtel Money</option>
-        <option value="Moov Money">Moov Money</option>
-      </select>
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="checkoutCart(false)" class="py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold">Commander</button>
-        <button type="button" onclick="checkoutCart(true)" class="py-2.5 rounded-xl bg-[#CC3800] text-white text-sm font-bold">Commander & WhatsApp</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modale Service (Réserver / Courses / Colis) -->
-  <div id="modal-service" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end">
-    <div class="w-full bg-white rounded-t-3xl p-5 space-y-3">
-      <div class="flex items-center justify-between">
-        <h3 id="service-title" class="text-lg font-extrabold text-[#CC3800]">Service</h3>
-        <button type="button" onclick="closeAllModals()" class="text-sm font-bold text-slate-500">Fermer</button>
-      </div>
-      <input id="service-details" type="text" placeholder="Détails (ex. 4 personnes, panier marché, pli urgent)"
-        class="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none">
-      <button type="button" onclick="submitService()" class="w-full py-2.5 rounded-xl bg-[#CC3800] text-white text-sm font-bold">
-        Envoyer la demande sur WhatsApp
-      </button>
-    </div>
-  </div>
-
-  <!-- Modale Support -->
-  <div id="modal-support" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end">
-    <div class="w-full bg-white rounded-t-3xl p-5 space-y-3">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold text-[#CC3800]">Support Djorou Express</h3>
-        <button type="button" onclick="closeAllModals()" class="text-sm font-bold text-slate-500">Fermer</button>
-      </div>
-      <p class="text-sm text-slate-600">Notre équipe à N'Djamena est disponible au +235 66 19 77 66.</p>
-      <a href="https://wa.me/23566197766?text=Bonjour%20Djorou%20Express" target="_blank" rel="noopener"
-        class="block w-full text-center py-2.5 rounded-xl bg-[#25D366] text-white font-bold text-sm">
-        Contacter sur WhatsApp
-      </a>
-    </div>
-  </div>
-
-  <!-- Modale Admin -->
-  <div id="modal-admin" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end">
-    <div class="w-full bg-white rounded-t-3xl p-5 space-y-3">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold text-[#CC3800]">Espace Admin & Commandes</h3>
-        <button type="button" onclick="closeAllModals()" class="text-sm font-bold text-slate-500">Fermer</button>
-      </div>
-      <div id="orders-history" class="text-xs text-slate-600 max-h-44 overflow-y-auto space-y-1.5 border rounded-xl p-3 bg-slate-50">
-        Aucune commande enregistrée.
-      </div>
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="clearOrders()" class="py-2.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">Vider l'historique</button>
-        <button type="button" onclick="closeAllModals(); showToast('Déconnexion admin')" class="py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Fermer la session</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-full shadow">
-    Notification
-  </div>
-
-  <script>
-    const WHATSAPP_NUMBER = "23566197766";
-    const ADMIN_PIN = "1234";
-
-    const RESTAURANTS = [
-      { id: 1, name: "Le Sahel Grill", zone: "Sabangali", open: true, rating: 4.8, eta: 25, price: 4500 },
-      { id: 2, name: "Saveurs du Chari", zone: "Moursal", open: true, rating: 4.6, eta: 30, price: 3500 },
-      { id: 3, name: "Express Ndjam", zone: "Diguel", open: false, rating: 4.4, eta: 40, price: 3000 }
-    ];
-
-    let currentFilter = "all";
-    let currentService = "Réserver";
-    let lang = "FR";
-    let cart = JSON.parse(localStorage.getItem("djorou_cart") || "[]");
-    let orders = JSON.parse(localStorage.getItem("djorou_orders") || "[]");
-
-    function saveState() {
-      localStorage.setItem("djorou_cart", JSON.stringify(cart));
-      localStorage.setItem("djorou_orders", JSON.stringify(orders));
-      updateCartBadge();
-    }
-
-    function updateCartBadge() {
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      const el = document.getElementById("cart-count");
-      if (el) el.textContent = String(totalQty);
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
-    }
-
-    function toggleLang() {
-      lang = lang === "FR" ? "EN" : "FR";
-      document.getElementById("lang-label").textContent = lang;
-      showToast(lang === "FR" ? "Langue : Français" : "Language: English");
-    }
-
-    function closeAllModals() {
-      document.querySelectorAll('[id^="modal-"]').forEach(m => m.classList.add("hidden"));
-    }
-
-    function setTab(tab) {
-      closeAllModals();
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        const active = btn.dataset.nav === tab;
-        btn.className = "nav-btn flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-bold " +
-          (active ? "bg-[#CC3800] text-white" : "text-slate-600");
-      });
-      if (tab === "search") document.getElementById("search-input")?.focus();
-      if (tab === "orders") openCartModal();
-      if (tab === "account") openAdminModal();
-    }
-
-    function openServiceModal(service) {
-      currentService = service;
-      closeAllModals();
-      document.getElementById("service-title").textContent = service + " — Djorou Express";
-      document.getElementById("service-details").value = "";
-      document.getElementById("modal-service").classList.remove("hidden");
-    }
-
-    function submitService() {
-      const details = document.getElementById("service-details").value.trim() || "Demande standard";
-      const addr = document.getElementById("address-label").textContent;
-      const msg = `Djorou Express — ${currentService}\nAdresse: ${addr}\nDétails: ${details}`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-      closeAllModals();
-    }
-
-    function openCartModal() {
-      closeAllModals();
-      const box = document.getElementById("cart-items");
-      const totalEl = document.getElementById("cart-total");
-      if (!cart.length) {
-        box.textContent = "Panier vide.";
-        totalEl.textContent = "0 FCFA";
-      } else {
-        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-        box.innerHTML = cart.map((item, idx) => `
-          <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
-            <span>${item.qty} × ${item.name}</span>
-            <div class="flex items-center gap-2">
-              <span class="font-bold">${(item.price * item.qty).toLocaleString()} FCFA</span>
-              <button type="button" onclick="removeCartItem(${idx})" class="text-xs text-red-600 font-bold">✕</button>
-            </div>
-          </div>
-        `).join("");
-        totalEl.textContent = `${total.toLocaleString()} FCFA`;
-      }
-      document.getElementById("modal-cart").classList.remove("hidden");
-    }
-
-    function removeCartItem(idx) {
-      cart.splice(idx, 1);
-      saveState();
-      openCartModal();
-    }
-
-    function openSupportModal() {
-      closeAllModals();
-      document.getElementById("modal-support").classList.remove("hidden");
-    }
-
-    function openAddressModal() {
-      const label = document.getElementById("address-label");
-      const addr = prompt("Entrez votre quartier à N'Djamena :", label ? label.textContent : "");
-      if (addr && addr.trim()) {
-        localStorage.setItem("djorou_address", addr.trim());
-        label.textContent = addr.trim();
-        showToast("Adresse mise à jour");
-      }
-    }
-
-    function renderOrdersHistory() {
-      const box = document.getElementById("orders-history");
-      if (!orders.length) {
-        box.textContent = "Aucune commande enregistrée.";
-        return;
-      }
-      box.innerHTML = orders.slice().reverse().map(o =>
-        `<div class="py-1 border-b border-slate-200"><strong>${o.date}</strong> · ${o.payment} · ${o.total.toLocaleString()} FCFA (${o.address})</div>`
-      ).join("");
-    }
-
-    function clearOrders() {
-      orders = [];
-      saveState();
-      renderOrdersHistory();
-      showToast("Historique vidé");
-    }
-
-    function openAdminModal() {
-      const pin = prompt("Code PIN administrateur :");
-      if (pin === ADMIN_PIN) {
-        closeAllModals();
-        renderOrdersHistory();
-        document.getElementById("modal-admin").classList.remove("hidden");
-        showToast("Accès admin activé");
-      } else if (pin !== null) {
-        showToast("PIN incorrect");
-      }
-    }
-
-    function quickSearch(term) {
-      const input = document.getElementById("search-input");
-      if (input) input.value = term;
-      renderRestaurants();
-    }
-
-    function setFilter(filter) {
-      currentFilter = filter;
-      document.querySelectorAll(".filter-btn").forEach(btn => {
-        const active = btn.dataset.filter === filter;
-        btn.className = "filter-btn px-4 py-1.5 rounded-full text-xs font-bold shrink-0 " +
-          (active ? "bg-[#CC3800] text-white" : "bg-slate-100 text-slate-700");
-      });
-      renderRestaurants();
-    }
-
-    function addToCart(id) {
-      const resto = RESTAURANTS.find(r => r.id === id);
-      if (!resto) return;
-      const existing = cart.find(i => i.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ id: resto.id, name: resto.name, price: resto.price, qty: 1 });
-      saveState();
-      showToast(`${resto.name} ajouté au panier`);
-    }
-
-    function checkoutCart(sendWhatsapp) {
-      if (!cart.length) {
-        showToast("Votre panier est vide");
-        return;
-      }
-      const payment = document.getElementById("cart-payment").value;
-      const address = document.getElementById("address-label").textContent;
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const summary = cart.map(i => `${i.qty}x ${i.name}`).join(", ");
-
-      orders.push({
-        date: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }),
-        payment,
-        address,
-        total
-      });
-      cart = [];
-      saveState();
-      closeAllModals();
-
-      if (sendWhatsapp) {
-        const msg = `Commande Djorou Express (${payment}) - ${address} - ${summary} - Total: ${total.toLocaleString()} FCFA`;
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-      } else {
-        showToast("Commande enregistrée");
-      }
-    }
-
-    function renderRestaurants() {
-      const container = document.getElementById("restaurants-list");
-      if (!container) return;
-      const q = (document.getElementById("search-input")?.value || "").toLowerCase().trim();
-      const list = RESTAURANTS.filter(r => {
-        if (currentFilter === "open" && !r.open) return false;
-        if (currentFilter === "top" && r.rating < 4.7) return false;
-        if (currentFilter === "fast" && r.eta > 30) return false;
-        if (q && !r.name.toLowerCase().includes(q) && !r.zone.toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      container.innerHTML = list.length ? list.map(r => `
-        <div class="bg-white rounded-2xl px-4 py-3.5 border border-slate-100 flex items-center justify-between shadow-sm">
-          <div>
-            <div class="font-bold text-sm text-slate-900">${r.name}</div>
-            <div class="text-xs text-slate-500 mt-0.5">${r.zone} · ★ ${r.rating} · ${r.eta} min · ${r.open ? "Ouvert" : "Fermé"} · ${r.price.toLocaleString()} FCFA</div>
-          </div>
-          <button type="button" onclick="addToCart(${r.id})" class="px-4 py-2 rounded-full bg-[#CC3800] text-white text-xs font-bold shrink-0">Ajouter</button>
-        </div>
-      `).join("") : '<div class="text-sm text-slate-500">Aucun résultat.</div>';
-    }
-
-    const savedAddr = localStorage.getItem("djorou_address");
-    if (savedAddr) document.getElementById("address-label").textContent = savedAddr;
-    updateCartBadge();
-    renderRestaurants();
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(err => console.warn("SW:", err));
-      });
-    }
-  </script>
-</body>
-</html>
+        <button type="button
