@@ -25,3 +25,4 @@ for path in root.rglob('*'):
             path.write_text(updated, encoding='utf-8')
             print(f'Mis à jour : {path}')
 EOF
+npx cap sync android ios
