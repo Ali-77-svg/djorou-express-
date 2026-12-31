@@ -1,0 +1,30 @@
+:root {
+  --brand-orange: #ea580c;
+  --brand-navy: #0f172a;
+  --bottom-nav-h: 64px;
+}
+
+.topbar {
+  background: var(--brand-orange);
+  padding-top: env(safe-area-inset-top);
+}
+
+.app-main {
+  padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 16px);
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: var(--bottom-nav-h);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #ffffff;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  z-index: 50;
+}
+
+body.keyboard-open .bottom-nav {
+  display: none;
+}
