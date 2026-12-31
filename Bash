@@ -5,3 +5,23 @@ npx cap sync android ios
 npx cap open android
 npx cap open ios
 grep -rnIi "jibaley" --exclude-dir={node_modules,.git,build,dist} .
+python3 - <<'EOF'
+import pathlib
+
+exts = {'.html', '.htm', '.js', '.jsx', '.ts', '.tsx', '.css', '.json', '.webmanifest', '.xml', '.plist'}
+root = pathlib.Path('.')
+skip_dirs = {'node_modules', '.git', 'build', 'dist', 'Pods'}
+
+for path in root.rglob('*'):
+    if any(part in skip_dirs for part in path.parts):
+        continue
+    if path.is_file() and path.suffix.lower() in exts:
+        text = path.read_text(encoding='utf-8', errors='ignore')
+        updated = (text
+                   .replace('JibaLey', 'Djorou Express')
+                   .replace('Jibaley', 'Djorou Express')
+                   .replace('jibaley', 'djorouexpress'))
+        if updated != text:
+            path.write_text(updated, encoding='utf-8')
+            print(f'Mis à jour : {path}')
+EOF
