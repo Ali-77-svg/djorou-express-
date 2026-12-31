@@ -4,13 +4,50 @@
   --bottom-nav-h: 64px;
 }
 
-.topbar {
+.promo-pizza-card {
+  margin: 12px 16px 16px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--brand-navy);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+
+.promo-pizza-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+}
+
+.promo-pizza-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.promo-pizza-badge {
+  font-weight: 700;
+  color: var(--brand-navy);
+  font-size: 0.9rem;
+}
+
+.promo-pizza-cta {
+  padding: 6px 14px;
+  border-radius: 999px;
   background: var(--brand-orange);
-  padding-top: env(safe-area-inset-top);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.85rem;
 }
 
 .app-main {
-  padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 16px);
+  padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 20px);
 }
 
 .bottom-nav {
