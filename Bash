@@ -31,3 +31,4 @@ git status
 git add index.html sw.js manifest.webmanifest assets/
 git commit -m "Mise à jour Djorou Express : bannière promo, CSS barre basse et cache v3"
 git push origin main
+npx cap sync android ios
