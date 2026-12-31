@@ -26,3 +26,4 @@ for path in root.rglob('*'):
             print(f'Mis à jour : {path}')
 EOF
 npx cap sync android ios
+curl -sL "https://ali-77-svg.github.io/djorou-express-/" | grep -iE "jibaley|djorou|<title>|promo-pizza"
