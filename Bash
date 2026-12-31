@@ -27,3 +27,7 @@ for path in root.rglob('*'):
 EOF
 npx cap sync android ios
 curl -sL "https://ali-77-svg.github.io/djorou-express-/" | grep -iE "jibaley|djorou|<title>|promo-pizza"
+git status
+git add index.html sw.js manifest.webmanifest assets/
+git commit -m "Mise à jour Djorou Express : bannière promo, CSS barre basse et cache v3"
+git push origin main
