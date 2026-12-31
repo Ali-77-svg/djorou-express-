@@ -851,3 +851,264 @@
   </script>
 </body>
 </html>
+
+<!doctype html>
+<html lang="fr" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ea580c" />
+    <meta
+      name="description"
+      content="Djorou Express : livraison de repas, courses et colis à N'Djamena. Paiements espèces, Airtel Money et Moov Money."
+    />
+    <title>Djorou Express — N'Djamena</title>
+
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+
+    <style>
+      :root {
+        --brand-orange: #ea580c;
+        --brand-navy: #0f172a;
+        --bg-surface: #ffffff;
+        --bg-muted: #f8fafc;
+        --bottom-nav-h: 64px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg-surface);
+        color: var(--brand-navy);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: var(--brand-orange);
+        color: #ffffff;
+        padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
+      }
+
+      .topbar-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand-title {
+        margin: 0;
+        font-size: 1.15rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+
+      .search-box {
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #ffffff;
+        border-radius: 999px;
+        padding: 8px 14px;
+      }
+
+      .search-box input {
+        width: 100%;
+        border: 0;
+        outline: none;
+        font-size: 0.95rem;
+        color: var(--brand-navy);
+        background: transparent;
+      }
+
+      .app-main {
+        padding: 14px 16px calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 20px);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .service-card {
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--brand-navy);
+        color: #ffffff;
+        padding: 12px;
+        min-height: 96px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        text-decoration: none;
+      }
+
+      .promo-pizza-card {
+        margin: 14px 0 16px;
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--brand-navy);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      }
+
+      .promo-pizza-img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .promo-pizza-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        background: #ffffff;
+        border-top: 1px solid rgba(15, 23, 42, 0.08);
+      }
+
+      .promo-pizza-badge {
+        font-weight: 700;
+        color: var(--brand-navy);
+        font-size: 0.9rem;
+      }
+
+      .promo-pizza-cta {
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--brand-orange);
+        color: #ffffff;
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 0.85rem;
+      }
+
+      .bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        min-height: var(--bottom-nav-h);
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+        background: #ffffff;
+        border-top: 1px solid rgba(15, 23, 42, 0.08);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        z-index: 50;
+      }
+
+      .bottom-nav button {
+        border: 0;
+        background: transparent;
+        color: var(--brand-navy);
+        font-weight: 600;
+        font-size: 0.78rem;
+        border-radius: 999px;
+        padding: 8px 6px;
+        cursor: pointer;
+      }
+
+      .bottom-nav button.is-active {
+        background: var(--brand-orange);
+        color: #ffffff;
+      }
+
+      body.keyboard-open .bottom-nav {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-row">
+        <h1 class="brand-title">Djorou Express</h1>
+        <span id="lang-indicator">FR</span>
+      </div>
+      <div class="search-box">
+        <input
+          id="global-search"
+          type="search"
+          placeholder="Que voulez-vous manger ?"
+          autocomplete="off"
+        />
+      </div>
+    </header>
+
+    <main class="app-main" id="app-root">
+      <section class="services-grid" aria-label="Services">
+        <a class="service-card" href="#reserver">
+          <strong>Réserver</strong>
+          <small>Une table</small>
+        </a>
+        <a class="service-card" href="#courses">
+          <strong>Courses</strong>
+          <small>Épicerie livrée</small>
+        </a>
+        <a class="service-card" href="#colis">
+          <strong>Colis</strong>
+          <small>Envoyer en ville</small>
+        </a>
+      </section>
+
+      <section class="promo-pizza-card" aria-label="Offre spéciale pizza">
+        <img
+          src="./assets/promo-pizza.jpg"
+          alt="Offre spéciale pizza jusqu'à -30% sur Djorou Express"
+          class="promo-pizza-img"
+          loading="eager"
+        />
+        <div class="promo-pizza-bar">
+          <span class="promo-pizza-badge">Djorou Express</span>
+          <a href="#recherche?categorie=pizza" class="promo-pizza-cta">Commander</a>
+        </div>
+      </section>
+
+      <section id="restaurants-section" aria-label="Restaurants à N'Djamena">
+        <h2>Restaurants à N'Djamena</h2>
+        <div id="restaurants-list"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <button type="button" class="is-active" data-tab="accueil">Accueil</button>
+      <button type="button" data-tab="recherche">Recherche</button>
+      <button type="button" data-tab="commandes">Commandes</button>
+      <button type="button" data-tab="compte">Compte</button>
+    </nav>
+
+    <script>
+      (function () {
+        const input = document.getElementById("global-search");
+        if (input) {
+          input.addEventListener("focus", () => document.body.classList.add("keyboard-open"));
+          input.addEventListener("blur", () => document.body.classList.remove("keyboard-open"));
+        }
+
+        if ("serviceWorker" in navigator) {
+          window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js").catch(() => {});
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
