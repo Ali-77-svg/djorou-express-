@@ -17,11 +17,12 @@
     <style>
       :root {
         --orange: #ea580c;
+        --orange-dark: #c2410c;
         --navy: #0f172a;
         --bg: #ffffff;
         --muted: #f8fafc;
         --border: rgba(15, 23, 42, 0.1);
-        --nav-h: 64px;
+        --nav-h: 60px;
       }
 
       * {
@@ -38,34 +39,56 @@
         -webkit-tap-highlight-color: transparent;
       }
 
+      /* En-tête orange */
       .topbar {
         position: sticky;
         top: 0;
         z-index: 40;
         background: var(--orange);
         color: #fff;
-        padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
+        padding: calc(10px + env(safe-area-inset-top)) 14px 12px;
       }
 
       .topbar-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 10px;
       }
 
       .brand {
         margin: 0;
         font-size: 1.2rem;
         font-weight: 800;
+        letter-spacing: -0.01em;
       }
 
-      .lang {
-        font-size: 0.82rem;
-        font-weight: 700;
-        padding: 4px 10px;
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .icon-btn {
+        border: 0;
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.2);
+        padding: 5px 10px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .cart-badge {
+        background: var(--navy);
+        color: #fff;
+        border-radius: 999px;
+        padding: 1px 6px;
+        font-size: 0.72rem;
       }
 
       .search-wrap {
@@ -95,22 +118,36 @@
         width: 100%;
         border: 0;
         outline: 0;
-        font-size: 0.95rem;
+        font-size: 0.94rem;
         color: var(--navy);
         background: transparent;
       }
 
+      /* Adresse */
       .address-bar {
-        padding: 10px 16px;
-        font-size: 0.92rem;
-        background: var(--muted);
+        width: 100%;
+        border: 0;
         border-bottom: 1px solid var(--border);
+        background: var(--muted);
+        color: var(--navy);
+        padding: 10px 14px;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        text-align: left;
+      }
+
+      .address-bar strong {
+        color: var(--orange);
       }
 
       .main {
-        padding: 14px 16px calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px);
+        padding: 14px 14px calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px);
       }
 
+      /* 3 cartes services */
       .services {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -119,39 +156,74 @@
 
       .service-card {
         position: relative;
-        min-height: 132px;
+        min-height: 142px;
+        border: 0;
         border-radius: 16px;
         padding: 12px;
         color: #fff;
-        text-decoration: none;
+        text-align: left;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
-        background: linear-gradient(160deg, var(--navy), #1e293b);
+        background: linear-gradient(165deg, #1e293b 0%, var(--navy) 100%);
+        background-size: cover;
+        background-position: center;
         overflow: hidden;
+        cursor: pointer;
+      }
+
+      .service-card::after {
+        content: "";
+        position: inset 0;
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.15) 60%);
+      }
+
+      .service-card > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .service-tag {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        background: var(--orange);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 0.9rem;
       }
 
       .service-card strong {
         font-size: 0.98rem;
+        line-height: 1.15;
       }
 
       .service-card small {
-        opacity: 0.9;
-        font-size: 0.78rem;
+        margin-top: 2px;
+        font-size: 0.76rem;
+        opacity: 0.92;
       }
 
+      /* Bannière pizza */
       .promo {
         margin: 14px 0;
         border-radius: 16px;
         overflow: hidden;
-        background: linear-gradient(135deg, #ea580c, #9a3412);
+        background: linear-gradient(135deg, var(--orange), var(--orange-dark));
         color: #fff;
+        cursor: pointer;
       }
 
       .promo img {
         display: block;
         width: 100%;
-        max-height: 190px;
+        max-height: 185px;
         object-fit: cover;
       }
 
@@ -167,7 +239,7 @@
 
       .promo-sub {
         margin: 4px 0 0;
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         opacity: 0.95;
       }
 
@@ -176,31 +248,54 @@
         font-size: 1.15rem;
       }
 
+      /* Envie de quoi ? */
       .envies {
         display: flex;
         gap: 10px;
         overflow-x: auto;
-        padding-bottom: 4px;
+        padding-bottom: 6px;
       }
 
-      .envie-chip {
-        flex: 0 0 auto;
+      .envie-btn {
+        flex: 0 0 74px;
         border: 1px solid var(--border);
         background: var(--muted);
         color: var(--navy);
-        border-radius: 14px;
-        padding: 10px 14px;
+        border-radius: 16px;
+        padding: 8px 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.78rem;
         font-weight: 700;
-        font-size: 0.86rem;
         cursor: pointer;
       }
 
-      .envie-chip.is-active {
-        background: var(--navy);
-        color: #fff;
-        border-color: var(--navy);
+      .envie-btn.is-active {
+        border-color: var(--orange);
+        background: #fff7ed;
+        color: var(--orange-dark);
       }
 
+      .envie-thumb {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 1.35rem;
+        overflow: hidden;
+      }
+
+      .envie-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Filtres */
       .filters {
         display: flex;
         gap: 8px;
@@ -227,6 +322,7 @@
         color: #fff;
       }
 
+      /* Restaurants */
       .resto-list {
         display: grid;
         gap: 10px;
@@ -235,25 +331,73 @@
       .resto-card {
         display: flex;
         align-items: center;
-        justify-content: space-between;
         gap: 12px;
-        padding: 12px 14px;
+        padding: 12px;
         border: 1px solid var(--border);
-        border-radius: 14px;
+        border-radius: 16px;
         background: #fff;
       }
 
-      .resto-card h3 {
-        margin: 0 0 4px;
+      .resto-thumb {
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+        background: var(--muted);
+        display: grid;
+        place-items: center;
+        font-size: 1.6rem;
+        flex: 0 0 auto;
+        overflow: hidden;
+      }
+
+      .resto-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .resto-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .resto-info h3 {
+        margin: 0 0 3px;
         font-size: 1rem;
       }
 
-      .resto-card p,
-      .resto-card small {
+      .resto-info p,
+      .resto-info small {
+        display: block;
         margin: 0;
         color: #475569;
       }
 
+      .add-btn {
+        border: 0;
+        background: var(--orange);
+        color: #fff;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      /* Panneau secondaire (Recherche / Commandes / Compte / Service) */
+      .panel {
+        margin-top: 14px;
+        padding: 14px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        background: var(--muted);
+      }
+
+      .panel[hidden] {
+        display: none;
+      }
+
+      /* Barre basse */
       .bottom-nav {
         position: fixed;
         left: 12px;
@@ -266,7 +410,7 @@
         box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        padding: 6px;
+        padding: 5px;
         z-index: 50;
       }
 
@@ -294,7 +438,13 @@
     <header class="topbar">
       <div class="topbar-row">
         <h1 class="brand">Djorou Express</h1>
-        <span class="lang">FR</span>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="lang-btn" type="button">🌐 FR</button>
+          <button class="icon-btn" id="support-btn" type="button" aria-label="Support">🎧</button>
+          <button class="icon-btn" id="cart-btn" type="button" aria-label="Panier">
+            🛍️ <span class="cart-badge" id="cart-count">0</span>
+          </button>
+        </div>
       </div>
       <div class="search-wrap">
         <span class="avatar">D</span>
@@ -307,55 +457,83 @@
       </div>
     </header>
 
-    <div class="address-bar">
-      📍 Où livrer ? <strong>Ajouter une adresse</strong>
-    </div>
+    <button class="address-bar" id="address-btn" type="button">
+      <span>📍 Où livrer ? <strong id="address-label">Ajouter une adresse</strong></span>
+      <span>›</span>
+    </button>
 
     <main class="main">
-      <section class="services" aria-label="Services">
-        <a class="service-card" href="#reserver">
-          <strong>Réserver</strong>
-          <small>Une table</small>
-        </a>
-        <a class="service-card" href="#courses">
-          <strong>Courses</strong>
-          <small>Épicerie livrée</small>
-        </a>
-        <a class="service-card" href="#colis">
-          <strong>Colis</strong>
-          <small>Envoyer en ville</small>
-        </a>
-      </section>
+      <div id="tab-home">
+        <section class="services" aria-label="Services">
+          <button class="service-card" type="button" data-service="Réserver une table à N'Djamena">
+            <span class="service-tag">📅</span>
+            <strong>Réserver</strong>
+            <small>Une table</small>
+          </button>
+          <button class="service-card" type="button" data-service="Courses et épicerie livrées en 35 min">
+            <span class="service-tag">🛒</span>
+            <strong>Courses</strong>
+            <small>Épicerie livrée</small>
+          </button>
+          <button class="service-card" type="button" data-service="Envoi de colis express dans tous les quartiers">
+            <span class="service-tag">📦</span>
+            <strong>Colis</strong>
+            <small>Envoyer en ville</small>
+          </button>
+        </section>
 
-      <section class="promo" id="promo-banner" aria-label="Offre spéciale pizza">
-        <img
-          id="promo-img"
-          src="./assets/promo-pizza.jpg"
-          alt="Offre spéciale pizza jusqu'à -30%"
-        />
-      </section>
+        <section class="promo" id="promo-banner" aria-label="Offre spéciale pizza">
+          <img
+            id="promo-img"
+            src="./assets/promo-pizza.jpg"
+            alt="Offre spéciale pizza jusqu'à -30%"
+          />
+        </section>
 
-      <section aria-label="Catégories">
-        <h2>Envie de quoi ?</h2>
-        <div class="envies" id="envies-bar">
-          <button class="envie-chip is-active" type="button" data-cat="all">Tout</button>
-          <button class="envie-chip" type="button" data-cat="poulet">Poulet</button>
-          <button class="envie-chip" type="button" data-cat="pizza">Pizza</button>
-          <button class="envie-chip" type="button" data-cat="burgers">Burgers</button>
-          <button class="envie-chip" type="button" data-cat="chawarma">Chawarma</button>
-          <button class="envie-chip" type="button" data-cat="grillades">Grillades</button>
-        </div>
-      </section>
+        <section aria-label="Catégories">
+          <h2>Envie de quoi ?</h2>
+          <div class="envies" id="envies-bar">
+            <button class="envie-btn is-active" type="button" data-cat="all">
+              <span class="envie-thumb">🍽️</span><span>Tout</span>
+            </button>
+            <button class="envie-btn" type="button" data-cat="poulet">
+              <span class="envie-thumb"><img src="./assets/poulet.png" alt="" onerror="this.replaceWith('🍗')" /></span>
+              <span>Poulet</span>
+            </button>
+            <button class="envie-btn" type="button" data-cat="pizza">
+              <span class="envie-thumb"><img src="./assets/pizza.png" alt="" onerror="this.replaceWith('🍕')" /></span>
+              <span>Pizza</span>
+            </button>
+            <button class="envie-btn" type="button" data-cat="burgers">
+              <span class="envie-thumb"><img src="./assets/burgers.png" alt="" onerror="this.replaceWith('🍔')" /></span>
+              <span>Burgers</span>
+            </button>
+            <button class="envie-btn" type="button" data-cat="chawarma">
+              <span class="envie-thumb"><img src="./assets/chawarma.png" alt="" onerror="this.replaceWith('🌯')" /></span>
+              <span>Chawarma</span>
+            </button>
+            <button class="envie-btn" type="button" data-cat="grillades">
+              <span class="envie-thumb"><img src="./assets/grillades.png" alt="" onerror="this.replaceWith('🍢')" /></span>
+              <span>Grillades</span>
+            </button>
+          </div>
+        </section>
 
-      <section aria-label="Restaurants à N'Djamena">
-        <h2>Restaurants à N'Djamena</h2>
-        <div class="filters" id="filters-bar">
-          <button class="filter-btn is-active" type="button" data-filter="all">Tous</button>
-          <button class="filter-btn" type="button" data-filter="open">Ouverts</button>
-          <button class="filter-btn" type="button" data-filter="top">Mieux notés</button>
-          <button class="filter-btn" type="button" data-filter="fast">30 min max</button>
-        </div>
-        <div class="resto-list" id="resto-list"></div>
+        <section aria-label="Restaurants à N'Djamena">
+          <h2>Restaurants à N'Djamena</h2>
+          <div class="filters" id="filters-bar">
+            <button class="filter-btn is-active" type="button" data-filter="all">Tous</button>
+            <button class="filter-btn" type="button" data-filter="open">Ouverts</button>
+            <button class="filter-btn" type="button" data-filter="top">Mieux notés</button>
+            <button class="filter-btn" type="button" data-filter="fast">30 min max</button>
+          </div>
+          <div class="resto-list" id="resto-list"></div>
+        </section>
+      </div>
+
+      <section class="panel" id="panel-secondary" hidden>
+        <h2 id="panel-title">Infos</h2>
+        <p id="panel-body"></p>
       </section>
     </main>
 
@@ -376,6 +554,8 @@
             eta: 25,
             open: true,
             cats: ["poulet", "pizza"],
+            img: "./assets/azur-garden.png",
+            emoji: "🍗",
           },
           {
             name: "Le Sahel Grill",
@@ -384,6 +564,8 @@
             eta: 25,
             open: true,
             cats: ["grillades", "burgers"],
+            img: "./assets/sahel-grill.png",
+            emoji: "🍢",
           },
           {
             name: "Saveurs du Chari",
@@ -392,22 +574,58 @@
             eta: 35,
             open: false,
             cats: ["chawarma"],
+            img: "./assets/saveurs-chari.png",
+            emoji: "🌯",
           },
         ];
 
-        let state = { cat: "all", filter: "all", query: "" };
+        const state = { cat: "all", filter: "all", query: "", cart: 0, lang: "FR" };
         const listEl = document.getElementById("resto-list");
         const searchEl = document.getElementById("search-input");
         const promoEl = document.getElementById("promo-banner");
         const promoImg = document.getElementById("promo-img");
+        const panelEl = document.getElementById("panel-secondary");
+        const panelTitle = document.getElementById("panel-title");
+        const panelBody = document.getElementById("panel-body");
+        const homeEl = document.getElementById("tab-home");
+
+        // Charger les photos des 3 cartes si présentes dans assets/
+        const serviceImgs = [
+          "./assets/reserver.jpg",
+          "./assets/courses.jpg",
+          "./assets/colis.jpg",
+        ];
+        document.querySelectorAll(".service-card").forEach((card, i) => {
+          const probe = new Image();
+          probe.onload = () => {
+            card.style.backgroundImage = `url('${serviceImgs[i]}')`;
+          };
+          probe.src = serviceImgs[i];
+        });
 
         if (promoImg) {
           promoImg.addEventListener("error", () => {
             promoEl.classList.add("is-fallback");
             promoEl.innerHTML =
               '<p class="promo-title">OFFRE SPÉCIALE PIZZA — JUSQU’À -30%</p>' +
-              '<p class="promo-sub">Commandez sur Djorou Express à N’Djamena</p>';
+              '<p class="promo-sub">Appuyez pour filtrer les pizzas à N’Djamena</p>';
           });
+        }
+
+        promoEl.addEventListener("click", () => {
+          state.cat = "pizza";
+          document.querySelectorAll("#envies-bar .envie-btn").forEach((b) =>
+            b.classList.toggle("is-active", b.dataset.cat === "pizza")
+          );
+          render();
+          listEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+
+        function showPanel(title, text) {
+          panelTitle.textContent = title;
+          panelBody.textContent = text;
+          panelEl.hidden = false;
+          panelEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
 
         function render() {
@@ -426,24 +644,35 @@
                 .map(
                   (r) => `
                 <article class="resto-card">
-                  <div>
+                  <div class="resto-thumb">
+                    <img src="${r.img}" alt="${r.name}" onerror="this.replaceWith('${r.emoji}')" />
+                  </div>
+                  <div class="resto-info">
                     <h3>${r.name}</h3>
                     <p>${r.meta}</p>
                     <small>★ ${r.rating} · ${r.open ? `${r.eta} min` : "Fermé"}</small>
                   </div>
-                  <span>♡</span>
+                  <button class="add-btn" type="button" data-add="${r.name}">+ Panier</button>
                 </article>
               `
                 )
                 .join("")
-            : '<p class="resto-card">Aucun restaurant ne correspond à ce filtre.</p>';
+            : '<div class="resto-card">Aucun restaurant ne correspond à ce filtre.</div>';
         }
+
+        listEl.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-add]");
+          if (!btn) return;
+          state.cart += 1;
+          document.getElementById("cart-count").textContent = String(state.cart);
+          showPanel("Panier", `${state.cart} article(s) ajouté(s) — dernier ajout : ${btn.dataset.add}.`);
+        });
 
         document.getElementById("envies-bar").addEventListener("click", (e) => {
           const btn = e.target.closest("[data-cat]");
           if (!btn) return;
           state.cat = btn.dataset.cat;
-          document.querySelectorAll("#envies-bar .envie-chip").forEach((b) =>
+          document.querySelectorAll("#envies-bar .envie-btn").forEach((b) =>
             b.classList.toggle("is-active", b === btn)
           );
           render();
@@ -459,13 +688,50 @@
           render();
         });
 
+        document.querySelectorAll(".service-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            showPanel(card.querySelector("strong").textContent, card.dataset.service);
+          });
+        });
+
+        document.getElementById("address-btn").addEventListener("click", () => {
+          const addr = prompt("Quartier à N'Djamena (ex. Sabangali, Moursal, Diguel) :");
+          if (addr && addr.trim()) {
+            document.getElementById("address-label").textContent = addr.trim();
+          }
+        });
+
+        document.getElementById("lang-btn").addEventListener("click", (e) => {
+          state.lang = state.lang === "FR" ? "EN" : "FR";
+          e.currentTarget.textContent = `🌐 ${state.lang}`;
+        });
+
+        document.getElementById("support-btn").addEventListener("click", () => {
+          showPanel("Support Djorou Express", "Assistance N'Djamena disponible 7j/7 pour vos commandes et colis.");
+        });
+
+        document.getElementById("cart-btn").addEventListener("click", () => {
+          showPanel("Panier", state.cart ? `${state.cart} article(s) prêts pour la livraison.` : "Votre panier est vide.");
+        });
+
         document.querySelector(".bottom-nav").addEventListener("click", (e) => {
           const btn = e.target.closest("button[data-tab]");
           if (!btn) return;
+          const tab = btn.dataset.tab;
           document.querySelectorAll(".bottom-nav button").forEach((b) =>
             b.classList.toggle("is-active", b === btn)
           );
-          if (btn.dataset.tab === "search") searchEl.focus();
+          homeEl.hidden = false;
+          if (tab === "home") {
+            panelEl.hidden = true;
+          } else if (tab === "search") {
+            panelEl.hidden = true;
+            searchEl.focus();
+          } else if (tab === "orders") {
+            showPanel("Mes commandes", "Aucune commande en cours sur Djorou Express.");
+          } else if (tab === "account") {
+            showPanel("Compte", "Profil Djorou Express — N'Djamena.");
+          }
         });
 
         if (searchEl) {
