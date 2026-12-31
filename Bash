@@ -4,3 +4,4 @@ npx cap sync android ios
 # 2. Ouvrir et vérifier les deux projets côte à côte
 npx cap open android
 npx cap open ios
+grep -rnIi "jibaley" --exclude-dir={node_modules,.git,build,dist} .
